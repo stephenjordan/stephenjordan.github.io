@@ -84,7 +84,7 @@
 
 <b>Algorithm:</b> Gauss Sums <br>
 <b>Speedup:</b> Superpolynomial <br>
-<b>Description:</b> Let \( \mathbb{F}_q \) be a finite field. The elements other than zero of \( \mathbb{F}_q \) form a group \( \mathbb{F}_q^\times \) under multiplication, and the elements of \( \mathbb{F}_q \) form an (Abelian but not necessarily cyclic) group \( \mathbb{F}_q^+ \) under addition. We can choose some character \(  \chi^\times \) of \( \mathbb{F}_q^\times \) and some character \( \chi^+ \) of \( \mathbb{F}_q^+ \). The corresponding Gauss sum is the inner product of these characters: \( \sum_{x \neq 0 \in \mathbb{F}_q} \chi^+(x) \chi^\times(x) \) As shown by van Dam and Seroussi [<a href="#vanDam_Gauss">90</a>], Gauss sums can be estimated to polynomial precision on a quantum computer in polynomial time. Although a finite ring does not form a group under multiplication, its set of units does. Choosing a representation for the additive group of the ring, and choosing a representation for the multiplicative group of its units, one can obtain a Gauss sum over the units of a finite ring. These can also be estimated to polynomial precision on a quantum computer in polynomial time [<a href="#vanDam_Gauss">90</a>]. No polynomial time classical algorithm for estimating Gauss sums is known. Discrete log reduces to Gauss sum estimation [<a href="#vanDam_Gauss">90</a>]. Certain partition functions of  the Potts model can be computed by a polynomial-time quantum  algorithm related to Gauss sum estimation [<a href="#Geraci_exact">47</a>].
+<b>Description:</b> Let \( \mathbb{F}_q \) be a finite field. The elements other than zero of \( \mathbb{F}_q \) form a group \( \mathbb{F}_q^\times \) under multiplication, and the elements of \( \mathbb{F}_q \) form an (Abelian but not necessarily cyclic) group \( \mathbb{F}_q^+ \) under addition. We can choose some character \(  \chi^\times \) of \( \mathbb{F}_q^\times \) and some character \( \chi^+ \) of \( \mathbb{F}_q^+ \). The corresponding Gauss sum is the inner product of these characters: \( \sum_{x \neq 0 \in \mathbb{F}_q} \chi^+(x) \chi^\times(x) \) As shown by van Dam and Seroussi [<a href="#vanDam_Gauss">90</a>], Gauss sums can be estimated to polynomial precision on a quantum computer in polynomial time. Although a finite ring does not form a group under multiplication, its set of units does. Choosing a representation for the additive group of the ring, and choosing a representation for the multiplicative group of its units, one can obtain a Gauss sum over the units of a finite ring. These can also be estimated to polynomial precision on a quantum computer in polynomial time [<a href="#vanDam_Gauss">90</a>]. No polynomial time classical algorithm for estimating Gauss sums is known. Discrete log reduces to Gauss sum estimation [<a href="#vanDam_Gauss">90</a>]. Certain partition functions of  the Potts model can be computed by a polynomial-time quantum  algorithm related to Gauss sum estimation [<a href="#Geraci_exact">47</a>]. Gauss-sum phase estimation, combined with quantum algorithms for principal ideals and unit groups, also gives algorithms for computing factorials modulo a prime or its square, achieving a polynomial improvement over the traditional square-root runtime bound when the prime minus one has a suitably sized divisor [<a href="#Tal26factorial">620</a>]. Subsequent classical algorithms achieve bounds of the same form, leaving any remaining quantum advantage dependent on a more precise comparison of the polynomial exponents [<a href="#Tal26classical">621</a>].
 <br><br>
 
 <b>Algorithm:</b>Primality Proving<br>
@@ -584,6 +584,7 @@ I thank the following people for contributing their expertise (in chronological 
 <li>Francisca Góis</li>
 <li><a href="https://github.com/wcook04">Will Cook</a></li>
 <li><a href="https://www.research.ed.ac.uk/en/persons/vincent-danos/">Vincent Danos</a></li>
+<li>Yann Tal</li>
 </ul>
 <br>
 
@@ -5554,6 +5555,22 @@ André Chailloux and Paul Hermouet
   Chi-Fang Chen, Michael Kastoryano, Fernando G. S. L. Brand&atilde;o, and Andr&aacute;s Gily&eacute;n
   <br>Efficient quantum thermal simulation
   <br><em><a href="https://doi.org/10.1038/s41586-025-09583-x">Nature</a></em> 646(8085), 561-566, 2025.
+  <br><br>
+</dd>
+
+<dt id="Tal26factorial">620</dt>
+<dd>
+  Yann Tal
+  <br>Quantum Algorithms for Modular Factorials
+  <br><em><a href="https://arxiv.org/abs/2607.29453">arXiv:2607.29453</a></em>, 2026.
+  <br><br>
+</dd>
+
+<dt id="Tal26classical">621</dt>
+<dd>
+  Yann Tal
+  <br>Computing Modular Factorials Below the Square-Root Barrier
+  <br><em><a href="https://eccc.weizmann.ac.il/report/2026/211/">Electronic Colloquium on Computational Complexity</a></em>, Report TR26-211, 2026.
   <br><br>
 </dd>
 
