@@ -47,7 +47,7 @@
 <b>Speedup:</b> Superpolynomial<br> 
 <b>Implementation:</b> <a href="https://short.classiq.io/shor">Classiq</a>, <a href="https://github.com/quantumlib/Cirq/blob/main/examples/shor.py">Cirq</a>, <a href="https://pennylane.ai/codebook/shors-algorithm">PennyLane</a>, <a href="https://qrisp.eu/reference/Algorithms/Shor.html#shor">Qrisp</a><br>
 <b>Description:</b> Given an <i>n</i>-bit integer, find the prime factorization. The quantum algorithm of Peter Shor solves this in
-\( \widetilde{O} (n^3) \) time [<a href="#Shor_factoring">82</a>,<a href="#Shor_factoring94">125</a>]. The fastest known classical algorithm for integer factorization is the general number field sieve, which is believed to run in time \( 2^{\widetilde{O}(n^{1/3})} \). The best rigorously proven upper bound on the classical complexity of factoring is \( O(2^{n/5+o(1)}) \) from [<a href="#HH21">542</a>], improving upon [<a href="#Pol">252</a>, <a href="#Stras">362</a>]. Shor's factoring algorithm breaks RSA public-key encryption and the closely related quantum algorithms for discrete logarithms break the DSA and ECDSA digital signature schemes and the Diffie-Hellman key-exchange protocol. A quantum algorithm even faster than Shor's for the special case of factoring &ldquo;semiprimes&rdquo;, which are widely used in cryptography, is given in [<a href="#GLFB15">271</a>]. If small factors exist, Shor's algorithm can be beaten by a quantum algorithm using Grover search to speed up the elliptic curve factorization method [<a href="#PQRSA">366</a>]. Additional optimized versions of Shor's algorithm are given in [<a href="#EH17">384</a>, <a href="#BBM17">386</a>, <a href="#GE21">431</a>]. There are proposed classical public-key cryptosystems not believed to be broken by quantum algorithms, <i>cf.</i> [<a href="#BBD09">248</a>]. At the core of Shor's factoring algorithm is order finding, which can be reduced to the <a href="#abelian_HSP">Abelian hidden subgroup problem</a>, which is solved using the quantum Fourier transform. A number of other problems are known to reduce  to integer factorization including the membership problem for matrix groups over fields of odd order [<a href="#BBS09">253</a>], and certain Diophantine problems relevant to the synthesis of quantum circuits [<a href="#RS12">254</a>].
+\( \widetilde{O} (n^3) \) time [<a href="#Shor_factoring">82</a>,<a href="#Shor_factoring94">125</a>]. The fastest known classical algorithm for integer factorization is the general number field sieve, which is believed to run in time \( 2^{\widetilde{O}(n^{1/3})} \). The best rigorously proven upper bound on the classical complexity of factoring is \( O(2^{n/5+o(1)}) \) from [<a href="#HH21">542</a>], improving upon [<a href="#Pol">252</a>, <a href="#Stras">362</a>]. Shor's factoring algorithm breaks RSA public-key encryption and the closely related quantum algorithms for discrete logarithms break the DSA and ECDSA digital signature schemes and the Diffie-Hellman key-exchange protocol. A quantum algorithm even faster than Shor's for the special case of factoring &ldquo;semiprimes&rdquo;, which are widely used in cryptography, is given in [<a href="#GLFB15">271</a>]. If small factors exist, Shor's algorithm can be beaten by a quantum algorithm using Grover search to speed up the elliptic curve factorization method [<a href="#PQRSA">366</a>]. Additional optimized versions of Shor's algorithm are given in [<a href="#EH17">384</a>, <a href="#BBM17">386</a>, <a href="#GE21">431</a>]. There are proposed classical public-key cryptosystems not believed to be broken by quantum algorithms, <i>cf.</i> [<a href="#BBD09">248</a>]. At the core of Shor's factoring algorithm is order finding, which can be reduced to the <a href="#abelian_HSP">Abelian hidden subgroup problem</a>, which is solved using the quantum Fourier transform. A number of other problems are known to reduce  to integer factorization including the membership problem for matrix groups over fields of odd order [<a href="#Babai">124</a>], and certain Diophantine problems relevant to the synthesis of quantum circuits [<a href="#RS12">254</a>].
 <br><br>
 
 <b>Algorithm:</b> Discrete-log<br> 
@@ -417,7 +417,7 @@ Freedman [<a href="#Freedman">42</a>,
 <b id="adiabatic">Algorithm:</b> Adiabatic Algorithms <br>
 <b>Speedup: </b> A plausible example of superpolynomial speedup appears in [<a href="#LZW23">530</a>] <br>
 <b>Implementation:</b> <a href="https://short.classiq.io/adiabatic_qlsp">Classiq (Linear Solver)</a><br> 
-<b>Description:</b> In adiabatic quantum computation one starts with an initial Hamiltonian whose ground state is easy to prepare, and slowly varies the Hamiltonian to one whose ground state encodes the solution to some computational problem. By the adiabatic theorem, the system will track the instantaneous ground state provided the variation of the Hamiltonian is sufficiently slow. The runtime of an adiabatic algorithm scales at worst as \(1/ \gamma^3 \) where \( \gamma \) is the minimum eigenvalue gap between the ground state and the first excited state [<a href="#JRS06">185</a>]. If the Hamiltonian is varied sufficiently smoothly, one can improve this to \( \widetilde{O}(1/\gamma^2) \) [<a href="#EH12">247</a>]. Optimization by adiabatic quantum computation traces back to the pioneering works of [<a href="#Farhi_adiabatic">96</a>, <a href="#FGGLLP01">186</a>,<a href="#FGSSD94">199</a>, <a href="#MN08">198</a>, <a href="#KN98">509</a>]. Adiabatic quantum algorithms for optimization problems typically use "stoquastic" Hamiltonians, which do not suffer from the sign problem. Such algorithms are sometimes referred to as quantum annealing. Adiabatic quantum computation with non-stoquastic Hamiltonians is as powerful as the quantum circuit model [<a href="#Aharonov_adiabatic">97</a>]. Adiabatic algorithms using stoquastic Hamiltonians are probably less powerful [<a href="#BDOT06">183</a>], but are likely more powerful than classical computation [<a href="#H20a">429</a>]. The asymptotic runtime of adiabatic optimization algorithms is notoriously difficult to analyze, but some progress has been achieved [<a href="#AKR09">179</a>,<a href="#R04">180</a>,<a href="#FGG02">181</a>,<a href="#FGGGMS09">182</a>,<a href="#FGGN05">187</a>,<a href="#FGGS10">188</a>,<a href="#FGG02B">189</a>,<a href="#vDMV01">190</a>,<a href="#FGHSSYZ12">191</a>,<a href="#IM08">225</a>,<a href="#YS22">508</a>]. In the case that the Hamiltonian is a continuous variable Laplacian plus potential (or discretization of such) adiabatic optimization is sometimes referred to as quantum Hamiltonian descent [<a href="#LHLW23">529</a>]. A problem that is solved by quantum Hamiltonian descent in polynomial time but for which no polynomial time classical algorithm seems to be known is given in [<a href="#LZW23">530</a>]. Adiabatic quantum computers can perform a process somewhat analogous to Grover search in \( O(\sqrt{N}) \) time [<a href="#Roland_Cerf">98</a>]. Adiabatic quantum algorithms achieving quadratic speedup for a more general class of problems are constructed in [<a href="#SB12">184</a>] by adapting techniques from [<a href="#Szegedy">85</a>]. Adiabatic quantum algorithms have been proposed for several specific problems, including PageRank [<a href="#GZL12">176</a>], machine learning [<a href="#PL12">192</a>, <a href="#NDRM08">195</a>], finding Hadamard matrices [<a href="#SM19">406</a>], solving linear systems [<a href="#AL22">517</a>, <a href="#CA22">518</a>] and graph problems [<a href="#GC11">193</a>, <a href="#GC13">194</a>]. Some quantum simulation algorithms also use adiabatic state preparation.
+<b>Description:</b> In adiabatic quantum computation one starts with an initial Hamiltonian whose ground state is easy to prepare, and slowly varies the Hamiltonian to one whose ground state encodes the solution to some computational problem. By the adiabatic theorem, the system will track the instantaneous ground state provided the variation of the Hamiltonian is sufficiently slow. The runtime of an adiabatic algorithm scales at worst as \(1/ \gamma^3 \) where \( \gamma \) is the minimum eigenvalue gap between the ground state and the first excited state [<a href="#JRS06">185</a>]. If the Hamiltonian is varied sufficiently smoothly, one can improve this to \( \widetilde{O}(1/\gamma^2) \) [<a href="#EH12">247</a>]. Optimization by adiabatic quantum computation traces back to the pioneering works of [<a href="#Farhi_adiabatic">96</a>, <a href="#FGGLLP01">186</a>,<a href="#FGSSD94">199</a>, <a href="#MN08">198</a>, <a href="#KN98">509</a>]. Adiabatic quantum algorithms for optimization problems typically use "stoquastic" Hamiltonians, which do not suffer from the sign problem. Such algorithms are sometimes referred to as quantum annealing. Adiabatic quantum computation with non-stoquastic Hamiltonians is as powerful as the quantum circuit model [<a href="#Aharonov_adiabatic">97</a>]. Adiabatic algorithms using stoquastic Hamiltonians are probably less powerful [<a href="#BDOT06">183</a>], but are likely more powerful than classical computation [<a href="#H20a">429</a>]. The asymptotic runtime of adiabatic optimization algorithms is notoriously difficult to analyze, but some progress has been achieved [<a href="#AKR09">179</a>,<a href="#R04">180</a>,<a href="#FGG02">181</a>,<a href="#FGGGMS09">182</a>,<a href="#FGGN05">187</a>,<a href="#FGGS10">188</a>,<a href="#FGG02B">189</a>,<a href="#vDMV01">190</a>,<a href="#FGHSSYZ12">191</a>,<a href="#IM08">225</a>,<a href="#YS22">508</a>]. In the case that the Hamiltonian is a continuous variable Laplacian plus potential (or discretization of such) adiabatic optimization is sometimes referred to as quantum Hamiltonian descent [<a href="#LHLW23">529</a>]. A problem that is solved by quantum Hamiltonian descent in polynomial time but for which no polynomial time classical algorithm seems to be known is given in [<a href="#LZW23">530</a>]. Adiabatic quantum computers can perform a process somewhat analogous to Grover search in \( O(\sqrt{N}) \) time [<a href="#Roland_Cerf">98</a>]. Adiabatic quantum algorithms achieving quadratic speedup for a more general class of problems are constructed in [<a href="#SB12">184</a>] by adapting techniques from [<a href="#Szegedy">85</a>]. Adiabatic quantum algorithms have been proposed for several specific problems, including PageRank [<a href="#GZL12">176</a>], machine learning [<a href="#PL12">192</a>, <a href="#NDRM08">195</a>], finding Hadamard matrices [<a href="#SM19">406</a>], solving linear systems [<a href="#AL22">517</a>, <a href="#CYS22">494</a>] and graph problems [<a href="#GC11">193</a>, <a href="#GC13">194</a>]. Some quantum simulation algorithms also use adiabatic state preparation.
 <br><br>
 
 <b>Algorithm:</b> Quantum Approximate Optimization <br>
@@ -583,6 +583,7 @@ I thank the following people for contributing their expertise (in chronological 
 <li><a href="https://www.tcgcrest.org/people/srinivasa-prasannaa-v/">Srinivasa Prasannaa V</a></li>
 <li>Francisca Góis</li>
 <li><a href="https://github.com/wcook04">Will Cook</a></li>
+<li>Vincent Danos</li>
 </ul>
 <br>
 
@@ -1345,7 +1346,7 @@ Wim van Dam and Sean Hallgren
 Wim van Dam, Sean Hallgren, and Lawrence Ip
 <br>Quantum algorithms for some hidden shift problems.
 <br><em>SIAM Journal on Computing</em>, 36(3):763-778, 2006.
-<br>[<a href="http://arxiv.org/abs/quant-ph/0211140">arXiv:quant-h/0211140</a>]
+<br>[<a href="http://arxiv.org/abs/quant-ph/0211140">arXiv:quant-ph/0211140</a>]
 <br><br></dd>
 
 <dt id="vanDam_Gauss">90</dt>
@@ -1629,6 +1630,7 @@ computation, communication, and cryptography (TQC 2010)</em>
 
 <dt id="Babai">124</dt>
 <dd>
+<span id="BBS09"></span>
 Laszlo Babai, Robert Beals, and Akos Seress
 <br> Polynomial-time theory of matrix groups.
 <br>In <i>Proceedings of STOC 2009</i>, pg. 55-64.
@@ -2679,14 +2681,6 @@ J. M. Pollard
 <br>Theorems on factorization and primality testing
 <br><em>Proceedings of the Cambridge Philosophical Society.</em> 76:521-228, 1974.
 <br>[<a href="https://doi.org/10.1017/S0305004100049252">doi:10.1017/S0305004100049252</a>]
-<br><br></dd>
-
-<dt id="BBS09">253</dt>
-<dd>
-L. Babai, R. Beals, and A. Seress
-<br>Polynomial-time theory of matrix groups
-<br>In <em>Proceedings of STOC 2009</em>, pg. 55-64.
-<br>[<a href="https://dl.acm.org/doi/abs/10.1145/1536414.1536425">doi:10.1145/1536414.1536425</a>]
 <br><br></dd>
 
 <dt id="RS12">254</dt>
@@ -4502,6 +4496,7 @@ Sam McArdle, András Gilyén, and Mario Berta
 
 <dt id="CYS22">494</dt>
 <dd>
+<span id="CA22"></span>
   Pedro C.S. Costa, Dong An, Yuval R. Sanders, Yuan Su, Ryan Babbush, and Dominic W. Berry
 <br>Optimal Scaling Quantum Linear-Systems Solver via Discrete Adiabatic Theorem
 <br><em>PRX Quantum</em>, 3:040303, 2022.
@@ -4687,15 +4682,6 @@ Martín Larocca and Vojtech Havlicek
   <br>Quantum Linear System Solver Based on Time-optimal Adiabatic Quantum Computing and Quantum Approximate Optimization Algorithm  
   <br><em>ACM Transactions on Quantum Computing</em>, 3(2):1–28, 2022.  
   <br>[<a href="https://arxiv.org/abs/1909.05500">arXiv:1909.05500</a>]  
-  <br><br>
-</dd>
-
-<dt id="CA22">518</dt>
-<dd>
-  Pedro C. S. Costa, Dong An, Yuval R. Sanders, Yuan Su, Ryan Babbush, and Dominic W. Berry  
-  <br>Optimal Scaling Quantum Linear-Systems Solver via Discrete Adiabatic Theorem  
-  <br><em>PRX Quantum</em>, 3:040303, 2022.
-  <br>[<a href="https://arxiv.org/abs/2111.08152">arXiv:2111.08152</a>]  
   <br><br>
 </dd>
 
@@ -5589,7 +5575,7 @@ André Chailloux and Paul Hermouet
 <h2>About</h2>
 Author: Stephen P. Jordan, Google Quantum AI<br>
 Cite as: <a href="zoo.bib">bibtex</a><br>
-Last updated: November 30, 2026<br>
+Last updated: December 2, 2026<br>
 Date created: April 22, 2011<br><br>
 <div style="clear: both;"></div>
 <br>
