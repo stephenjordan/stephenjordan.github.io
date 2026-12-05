@@ -33,6 +33,7 @@
           <a href="#oracular">Oracles</a>
           <a href="#BQP">Simulation</a>
           <a href="#ONML">Optimization</a>
+          <a href="#ML">Machine Learning</a>
           <a href="#acknowledgments">Acknowledgments</a>
           <a href="#references">References</a>
           <a href="#site-info">About</a>
@@ -147,7 +148,7 @@ multiplicity coefficients. <br><br>
 <b>Description:</b> Let <i>G</i> be a finitely generated group, and let <i>H</i> be some subgroup of <i>G</i> that has finitely many left cosets. Let <i>f</i> be a function on <i>G</i> such that for any \( g_1, g_2 \), \( f(g_1) = f(g_2) \) if and only if \( g_1 \) and \( g_2 \) are in the same left coset of <i>H</i>. The task is to find <i>H</i> (<i>i.e.</i> find a set of generators for <i>H</i>) by making queries to <i>f</i>. This is solvable on a quantum computer using \( O(\log(|G|) \) queries, whereas classically \( \Omega(|G|) \) are required [<a href="#Ettinger">37</a>,<a href="#Hallgren_Russell">51</a>]. However, this does not qualify as an efficient quantum algorithm because in general, it may take exponential time to process the quantum states obtained from these queries. Efficient quantum algorithms for the hidden subgroup problem are known for certain specific non-Abelian groups [<a href="#RB_NAHS">81</a>,<a href="#IMS_NAHS">55</a>,<a href="#MRRS_NAHS">72</a>,<a href="#IlG_NAHS">53</a>,<a href="#BCvD_NAHS">9</a>,<a href="#CKL_NAHS">22</a>,<a href="#ISS_NAHS">56</a>,<a href="#CP_NAHS">71</a>,<a href="#ISS2_NAHS">57</a>,<a href="#FIMSS_NAHS">43</a>,<a href="#G_NAHS">44</a>,<a href="#CvD_NAHS">28</a>,<a href="#DMR_NAHS">126</a>,<a href="#W_NAHS">207</a>,<a href="#NAHS_BVZ">273</a>]. A slightly outdated survey is given in [<a href="#Survey_NAHS">69</a>]. Of particular interest are the symmetric group and the dihedral group. A solution for the symmetric group would solve graph isomorphism. A solution for the dihedral group would solve certain lattice problems [<a href="#Regev_lattice">78</a>]. Despite much effort, no polynomial-time solution for these groups is known, except in special cases [<a href="#Roet16">312</a>]. However, Kuperberg [<a href="#Kuperberg">66</a>] found a time \( 2^{O( \sqrt{\log N})}) \) algorithm for finding a hidden subgroup of the dihedral group \( D_N \). Regev subsequently improved this algorithm so that it uses not only subexponential time but also polynomial space [<a href="#Regev_dihedral">79</a>]. A further improvement in the asymptotic scaling of the required number of qubits is obtained in [<a href="#K13">218</a>]. Quantum query speedups (though not necessarily efficient quantum algorithms in terms of gate count) for somewhat more general problems of testing for isomorphisms of functions under sets of permutations are given in [<a href="#HM16">311</a>]
 <br><br>
 
-<b>Algorithm:</b> Bernstein-Vazirani <br>
+<b id="bernstein_vazirani">Algorithm:</b> Bernstein-Vazirani <br>
 <b>Speedup:</b> Polynomial Directly, Superpolynomial Recursively <br>
 <b>Implementation:</b> <a href="https://short.classiq.io/bernstein_vazirani">Classiq</a>, <a href="https://github.com/quantumlib/Cirq/blob/main/examples/bernstein_vazirani.py">Cirq</a>, <a href="https://pennylane.ai/qml/demos/tutorial_qutrits_bernstein_vazirani">PennyLane</a><br>
 <b>Description:</b> We are given an oracle whose input is <i>n</i> bits and whose output is one bit. Given input \( x \in \{0,1\}^n \), the output is \( x \odot h \), where <i>h</i> is the "hidden" string of <i>n</i> bits, and \( \odot \) denotes the bitwise inner product modulo 2. The task is to find <i>h</i>. On a classical computer this requires <i>n</i> queries. As shown by Bernstein and Vazirani [<a href="#Bernstein_Vazirani">11</a>], this can be achieved on a quantum computer using a single query. Høyer generalized this one-query result to \(f(x)=x\cdot h\bmod q\) on \(\mathbb{Z}_q^n\) for any integer \(q\geq2\), using a modular-addition oracle [<a href="#Hoyer99">595</a>]. Adcock and Cleve combine Bernstein-Vazirani with amplitude amplification to recover <i>h</i> with constant success probability using \(O(1/\epsilon)\) oracle calls when a predictor returns \(x\odot h\) with probability at least \(1/2+\epsilon\) for uniformly random <i>x</i> [<a href="#AC02">605</a>]. This assumes coherent access to the predictor and its inverse on superpositions of inputs, together with a coherent oracle verifying candidate values of <i>h</i>; ordinary random classical examples, as supplied in learning parity with noise, do not provide this access. The truth tables of the functions \(x\mapsto x\odot h\) form the Hadamard code. Bernstein-Vazirani also yields a property tester for any specified subset of these codewords: using \(O(1/\epsilon)\) quantum queries, it distinguishes membership in the subset from disagreement with every codeword in the subset on at least an <i>&#1013;</i> fraction of inputs. For suitable subsets, randomized classical algorithms require \(\Omega(n)\) queries even for fixed <i>&#1013;</i> [<a href="#BFNR08">561</a>]. Furthermore, one can construct recursive versions of this problem, called recursive Fourier sampling, such that quantum computers require exponentially fewer queries than classical computers  [<a href="#Bernstein_Vazirani">11</a>]. See [<a href="#HH08">256</a>, <a href="#BH10">257</a>] for related work on the ubiquity of quantum speedups from generic quantum circuits and [<a href="#AA14">258</a>, <a href="#ABK15">270</a>] for related work on a quantum query speedup for detecting correlations between the an oracle function and the Fourier transform of another.
@@ -268,7 +269,7 @@ We are given an undirected graph of <i>n</i> vertices and oracle access to a lab
 <b>Description:</b> We are given a list of <i>k</i> generators for a group <i>G</i> and access to a blackbox implementing group multiplication. By querying this blackbox we wish to determine whether the group is commutative. The best known classical algorithm is due to Pak and requires <i>O(k)</i> queries. Magniez and Nayak have shown that the quantum query complexity of this task is \( \widetilde{\Theta}(k^{2/3}) \) [<a href="#Magniez_Nayak">139</a>].
 <br><br>
 
-<b>Algorithm:</b> Hidden Nonlinear Structures <br>
+<b id="hidden_nonlinear">Algorithm:</b> Hidden Nonlinear Structures <br>
 <b>Speedup:</b> Superpolynomial <br>
 <b>Description:</b> Any Abelian group <i>G</i> can be visualized as a lattice. A subgroup <i>H</i> of <i>G</i> is a sublattice, and the cosets of <i>H</i> are all the shifts of that sublattice. The Abelian hidden subgroup problem is normally solved by obtaining superposition over a random coset of the Hidden subgroup, and then taking the Fourier transform so as to sample from the dual lattice. Rather than generalizing to non-Abelian groups (see <a href="#nonabelian_HSP">non-Abelian hidden subgroup</a>), one can instead generalize to the problem of identifying hidden subsets other than lattices. As shown by Childs <i>et al.</i> [<a href="#Childs_nonlinear">23</a>] this problem is efficiently solvable on quantum computers for certain subsets defined by polynomials, such as spheres. Decker <i>et al.</i> showed how to efficiently solve some related problems in [<a href="#Wocjan_nonlinear">31</a>, <a href="#DHIS13">212</a>].
 <br><br>
@@ -288,10 +289,10 @@ We are given an undirected graph of <i>n</i> vertices and oracle access to a lab
 <b>Description:</b> Let <i>G</i> be a finite group. To every element of <i>G</i> is assigned an arbitrary label (bit string). Given an ordered pair of labels of group elements, the group oracle returns the label of their product. Given access to the group oracles for two groups <i>G</i> and <i>G'</i>, and a list of generators for each group, we must decide whether <i>G</i> and <i>G'</i> are isomorphic. For Abelian groups, we can solve this problem using poly(log |<i>G</i>|, log |<i>G'</i>|) queries to the oracle by applying the quantum algorithm of [<a href="#Cheung_Mosca">127</a>], which decomposes any Abelian group into a canonical direct product of cyclic groups. The quantum algorithm of [<a href="#LeGall">128</a>] solves the group isomorphism problem using poly(log |<i>G</i>|, log |<i>G'</i>|) queries for a certain class of non-Abelian groups. Specifically, a group <i>G</i> is in this class if <i>G</i> has a normal Abelian subgroup <i>A</i> and an element <i>y</i> of order coprime to |<i>A</i>| such that G = <i>A</i>, <i>y</i>. Zatloukal has recently given an exponential quantum speedup for some instances of a problem closely related to group isomorphism, namely testing equivalence of group extensions [<a href="#Z13">202</a>].
 <br><br>
 
-<b>Algorithm:</b> Properties of Probability Distributions <br>
+<b id="probability_distributions">Algorithm:</b> Properties of Probability Distributions <br>
 <b>Speedup:</b> Polynomial <br>
 <b>Description:</b> Suppose we are given two black boxes <i>A</i> and <i>B</i> whose domain is the integers 1 through <i>T</i> and whose range is the integers 1 through <i>N</i>. By choosing uniformly at random among allowed inputs we obtain a probability distribution over the possible outputs. We wish to approximate to constant precision the L1 distance between the probability distributions determined by <i>A</i> and <i>B</i>. Classically the number of necessary queries scales essentially linearly with <i>N</i>. As shown in [<a href="#Bravyi_difference">117</a>], a quantum computer can achieve this using \( O(\sqrt{N}) \) queries. Approximate uniformity and orthogonality of probability distributions can also be decided on a quantum computer using \( O(N^{1/3}) \) queries. The main tool for these algorithms is the quantum counting algorithm of [<a href="#BHT98">16</a>]. A further improved quantum algorithm for this task is obtained in [<a href="#M15b">265</a>].
-Given one such oracle, let <i>p</i> denote its induced probability distribution. Its Shannon entropy \(H(p)=-\sum_{i=1}^N p_i\log_2 p_i\) can be estimated to constant additive error with success probability at least 2/3 using \(\widetilde{O}(\sqrt{N})\) quantum queries [<a href="#GL20">580</a>], compared with \(\Theta(N/\log N)\) randomized classical queries. For fixed \(\gamma>1\) and \(\eta>0\), an estimate satisfying \(H(p)/\gamma\leq\widetilde{H}\leq\gamma H(p)\) can be obtained using \(\widetilde{O}(N^{(1+\eta)/(2\gamma^2)})\) quantum queries, provided \(H(p)>3\gamma+4/\eta\) [<a href="#GHS21">581</a>]; the classical lower bound is \(\Omega(N^{1/\gamma^2-o(1)})\) queries. Both classical comparisons concern the worst case for sufficiently large <i>T</i>. These entropy algorithms combine quantum singular value transformation with amplitude estimation and admit efficient quantum circuits.
+Given one such oracle, let <i>p</i> denote its induced probability distribution. Its Shannon entropy \(H(p)=-\sum_{i=1}^N p_i\log_2 p_i\) can be estimated to constant additive error with success probability at least 2/3 using \(\widetilde{O}(\sqrt{N})\) quantum queries [<a href="#GL20">580</a>], compared with \(\Theta(N/\log N)\) randomized classical queries. For fixed \(\gamma>1\) and \(\eta>0\), an estimate satisfying \(H(p)/\gamma\leq\widetilde{H}\leq\gamma H(p)\) can be obtained using \(\widetilde{O}(N^{(1+\eta)/(2\gamma^2)})\) quantum queries, provided \(H(p)>3\gamma+4/\eta\) [<a href="#GHS21">581</a>]; the classical lower bound is \(\Omega(N^{1/\gamma^2-o(1)})\) queries. Both classical comparisons concern the worst case for sufficiently large <i>T</i>. These entropy algorithms combine quantum singular value transformation with amplitude estimation and admit efficient quantum circuits. Nonlinear functionals of distributions, including nested expectations such as \(\mathbb{E}[g(X,\mathbb{E}[h(X,Y)\mid X])]\), can also be estimated by combining quantum mean estimation with multilevel Monte Carlo [<a href="#BHSW25nested">671</a>], with extensions to any fixed number of nestings [<a href="#SWB26nested">672</a>]. For fixed nesting depth and Lipschitz and moment bounds, given classical programs for the required sampling and function evaluation, these algorithms output classical numerical estimates to additive error <i>&epsilon;</i> with computational cost scaling as \(\widetilde{O}(\epsilon^{-1})\), compared with the classical worst-case scaling \(\widetilde{\Theta}(\epsilon^{-2})\); the supplied programs are executed reversibly, without requiring QRAM.
 <br><br>
 
 <b>Algorithm:</b> Finite Rings and Ideals <br>
@@ -344,7 +345,12 @@ A function \(f:\{0,1\}^n \to \{0,1\}\) is a <i>k</i>-junta if it depends on at m
 <b id="hamiltonian_simulation">Algorithm:</b> Simulating Quantum Hamiltonian Dynamics <br>
 <b>Speedup:</b> Superpolynomial <br>
 <b>Implementation:</b> <a href="https://short.classiq.io/simulation">Classiq (Hamiltonian)</a>, <a href="https://short.classiq.io/thermal_state_preparation">Classiq (Thermal)</a>, <a href="https://pennylane.ai/codebook/hamiltonian-simulation">PennyLane</a>, <a href="https://qrisp.eu/general/tutorial/H2.html#ham-sim-fundamentals">Qrisp</a> <br>
-<b>Description:</b> The exponential complexity of classically simulating quantum systems led Feynman to first propose that quantum computers might outperform classical computers on certain tasks [<a href="#Feynman">40</a>]. It is now believed that for any physically realistic Hamiltonian <i>H</i> on <i>n</i> degrees of freedom, the corresponding time evolution operator \( e^{-i H t} \) can be implemented using poly(<i>n,t</i>) gates. Unless BPP=BQP, this problem is not solvable in general on a classical computer in polynomial time. Many techniques for quantum simulation have been developed in the abstract for general classes of Hamiltonians. Specifically, [<a href="#Zalka_sim">95</a>,<a href="#Wiesner_sim">92</a>,<a href="#BT97">372</a>,<a href="#Som15">278</a>] consider <i>n</i>-body first-quantized Hamiltonians consisting of a kinetic term \( \sum_{i=1}^n \nabla_i^2 \) plus a potential term \( V(\mathbf{x}_1,\ldots,\mathbf{x}_n) \). The works [<a href="#Aharonov_Tashma">5</a>,<a href="#Childs_thesis">25</a>,<a href="#Cleve_sim">12</a>,<a href="#BCS13">205</a>,<a href="#BCCKS14">211</a>,<a href="#BCK15">245</a>,<a href="#LC16">294</a>,<a href="#BN16">295</a>] consider general sparse Hamiltonians. The works [<a href="#Childs_Wiebe12">170</a>,<a href="#BCCKS14b">244</a>,<a href="#LC16b">382</a>] consider Hamiltonians expressible as a linear combination of efficiently implementable unitary operators. Some works, such as [<a href="#Som15b">293</a>,<a href="#LW18">470</a>,<a href="#YC22">496</a>], consider the problem of simulating Hamiltonians \(H = \sum_j H_j \), where each \(e^{i H_j t} \) is efficiently implementable, while remaining indifferent to the nature of the implementation. The works [<a href="#PQS11">468</a>,<a href="#KSB19">469</a>,<a href="#BCS20">467</a>,<a href="#MF23">466</a>] consider the problems that arise in simulating time-dependent Hamiltonians. The works [<a href="#HHK18">478</a>,<a href="#CS19">479</a>] show that geometrically local Hamiltonians on lattices of fixed dimension can be simulated more efficiently than general Hamiltonians. Specifically, they show that the quantum runtime in this case is essentially linear in the spacetime volume of the process being simulated. A related result on the efficiency implications of approximate locality in systems of interacting Bosons is given in [<a href="#KVS24">480</a>]. If the state being simulated is low energy then the operator norm of the Hamiltonian yields only a loose upper bound on Trotter error; tighter upper bounds in this case are given in [<a href="#SS21">481</a>,<a href="#GZL24">482</a>,<a href="#HZA24">483</a>]. Other works consider specific physical settings, such as chemical dynamics [<a href="#Kassal_sim">63</a>,<a href="#Lidar_sim">68</a>,<a href="#HWBT15">227</a>,<a href="#RWSWT16">310</a>,<a href="#SW17">375</a>], condensed matter physics [<a href="#Abrams_sim">1</a>,<a href="#Wu_sim">99</a>, <a href="#Ortiz">145</a>], relativistic quantum mechanics (the Dirac and Klein-Gordon equations) [<a href="#FML16">367</a>,<a href="#CJO17">369</a>,<a href="#Yepez11">370</a>,<a href="#Yepez13">371</a>], open quantum systems [<a href="#CW16">376</a>, <a href="#KBGKE11">377</a>,<a href="#CL16">378</a>,<a href="#DPCSC15">379</a>,<a href="#ALL23">458</a>,<a href="#LLW24">499</a>,<a href="#WW24">501</a>,<a href="#PSW23">503</a>,<a href="#MSK22">504</a>,<a href="#PW23">505</a>,<a href="#PW23b">506</a>,<a href="#LW23">507</a>], quantum field theory [<a href="#Byrnes">107</a>,<a href="#JLP12">166</a>,<a href="#JLP14a">228</a>,<a href="#JLP14b">229</a>,<a href="#BRSS14">230</a>,<a href="#MJ17">368</a>,<a href="#TAM22">484</a>], and conformal field theory [<a href="#OS21">495</a>]. For algorithms estimating dynamical diagnostics, see <a href="#quantum_chaos">Quantum Chaos and Dynamical Correlations</a>.
+<b>Description:</b> The exponential complexity of classically simulating quantum systems led Feynman to first propose that quantum computers might outperform classical computers on certain tasks [<a href="#Feynman">40</a>]. It is now believed that for any physically realistic Hamiltonian <i>H</i> on <i>n</i> degrees of freedom, the corresponding time evolution operator \( e^{-i H t} \) can be implemented using poly(<i>n,t</i>) gates. Unless BPP=BQP, this problem is not solvable in general on a classical computer in polynomial time. Many techniques for quantum simulation have been developed in the abstract for general classes of Hamiltonians. Specifically, [<a href="#Zalka_sim">95</a>,<a href="#Wiesner_sim">92</a>,<a href="#BT97">372</a>,<a href="#Som15">278</a>] consider <i>n</i>-body first-quantized Hamiltonians consisting of a kinetic term \( \sum_{i=1}^n \nabla_i^2 \) plus a potential term \( V(\mathbf{x}_1,\ldots,\mathbf{x}_n) \). The works [<a href="#Aharonov_Tashma">5</a>,<a href="#Childs_thesis">25</a>,<a href="#Cleve_sim">12</a>,<a href="#BCS13">205</a>,<a href="#BCCKS14">211</a>,<a href="#BCK15">245</a>,<a href="#LC16">294</a>,<a href="#BN16">295</a>] consider general sparse Hamiltonians. The works [<a href="#Childs_Wiebe12">170</a>,<a href="#BCCKS14b">244</a>,<a href="#LC16b">382</a>] consider Hamiltonians expressible as a linear combination of efficiently implementable unitary operators. Some works, such as [<a href="#Som15b">293</a>,<a href="#LW18">470</a>,<a href="#YC22">496</a>], consider the problem of simulating Hamiltonians \(H = \sum_j H_j \), where each \(e^{i H_j t} \) is efficiently implementable, while remaining indifferent to the nature of the implementation. The works [<a href="#PQS11">468</a>,<a href="#KSB19">469</a>,<a href="#BCS20">467</a>,<a href="#MF23">466</a>] consider the problems that arise in simulating time-dependent Hamiltonians. The works [<a href="#HHK18">478</a>,<a href="#CS19">479</a>] show that geometrically local Hamiltonians on lattices of fixed dimension can be simulated more efficiently than general Hamiltonians. Specifically, they show that the quantum runtime in this case is essentially linear in the spacetime volume of the process being simulated. A related result on the efficiency implications of approximate locality in systems of interacting Bosons is given in [<a href="#KVS24">480</a>]. If the state being simulated is low energy then the operator norm of the Hamiltonian yields only a loose upper bound on Trotter error; tighter upper bounds in this case are given in [<a href="#SS21">481</a>,<a href="#GZL24">482</a>,<a href="#HZA24">483</a>]. Other works consider specific physical settings, such as chemical dynamics [<a href="#Kassal_sim">63</a>,<a href="#Lidar_sim">68</a>,<a href="#HWBT15">227</a>,<a href="#RWSWT16">310</a>,<a href="#SW17">375</a>], condensed matter physics [<a href="#Abrams_sim">1</a>,<a href="#Wu_sim">99</a>, <a href="#Ortiz">145</a>], relativistic quantum mechanics (the Dirac and Klein-Gordon equations) [<a href="#FML16">367</a>,<a href="#CJO17">369</a>,<a href="#Yepez11">370</a>,<a href="#Yepez13">371</a>], and open quantum systems [<a href="#CW16">376</a>, <a href="#KBGKE11">377</a>,<a href="#CL16">378</a>,<a href="#DPCSC15">379</a>,<a href="#ALL23">458</a>,<a href="#LLW24">499</a>,<a href="#WW24">501</a>,<a href="#PSW23">503</a>,<a href="#MSK22">504</a>,<a href="#PW23">505</a>,<a href="#PW23b">506</a>,<a href="#LW23">507</a>]. For quantum field theories, see <a href="#quantum_field_theory">Quantum Field Theory Simulation</a>. For algorithms estimating dynamical diagnostics, see <a href="#quantum_chaos">Quantum Chaos and Dynamical Correlations</a>.
+<br><br>
+
+<b id="quantum_field_theory">Algorithm:</b> Quantum Field Theory Simulation <br>
+<b>Speedup:</b> Superpolynomial <br>
+<b>Description:</b> Quantum computers can sample scattering outcomes and estimate real-time observables in quantum field theories. Foundational algorithms address lattice gauge theories [<a href="#Byrnes">107</a>], scalar-field scattering [<a href="#JLP12">166</a>], and fermionic scattering [<a href="#JLP14b">229</a>], with detailed scalar-field error analyses [<a href="#JLP14a">228</a>] and improved fermionic algorithms [<a href="#MJ17">368</a>]. These algorithms encode regulated fields or particle occupations, prepare initial states, simulate Hamiltonian evolution using product formulas or qubitization, and measure scattering outcomes or correlation functions. A vacuum-transition-amplitude decision problem for massive scalar field theory with spacetime-dependent classical sources is BQP-complete [<a href="#JKLP18">622</a>], establishing classical hardness unless BPP equals BQP. Subsequent developments include improved scalar-field digitization [<a href="#KS19digitization">623</a>], nearly optimal preparation of free-field vacua [<a href="#BSBBS22vacuum">624</a>], and wavepacket preparation using W states [<a href="#FZIP26">625</a>]. Alternative formulations use wavelets [<a href="#BRSS14">230</a>], light-front quantization [<a href="#KKGBL22">626</a>], single-particle registers [<a href="#BMTV21">627</a>], compact Fock encodings [<a href="#KHKL21">628</a>], continuous-variable circuits [<a href="#MPSW15">629</a>], and orbifold lattices [<a href="#BGHHL21">630</a>], with explicit circuits for truncated Yang&ndash;Mills theories [<a href="#HHMNRS26">631</a>]. Conformal truncation [<a href="#LX20">632</a>] provides another approach, whose general simulation bounds assume oracle access to Hamiltonian matrix elements; operator-algebraic renormalization [<a href="#OS21">495</a>] supports simulation of conformal field theories. Gauge-theory formulations also use group registers [<a href="#LLY19">633</a>], finite-subgroup digitization [<a href="#ABHLLW19">639</a>], and loop&ndash;string&ndash;hadron encodings [<a href="#RS20LSH">634</a>,<a href="#RS20dynamics">641</a>]. Circuit constructions include gauge-preserving evolution [<a href="#DSS23">635</a>], plaquette interactions implemented through two-body interactions with ancillas [<a href="#ZFRC17">640</a>], and qubitization-based improvements [<a href="#RKP24">636</a>]. Rigorous analyses give explicit circuits and resource estimates for the lattice Schwinger model [<a href="#SLSW20">638</a>], as well as local-Hilbert-space truncation bounds and nearly linear scaling with spacetime volume for suitable lattice gauge theories [<a href="#TAM22">484</a>]; a recent preprint supplies locality and simulation bounds for interacting lattice \(\phi^4\) theory [<a href="#LS26phi4">637</a>]. The costs of initial-state preparation and taking the continuum limit remain model-dependent.
 <br><br>
 
 <b id="quantum_chaos">Algorithm:</b> Quantum Chaos and Dynamical Correlations <br>
@@ -362,7 +368,7 @@ Although the problem of finding ground energies of local  Hamiltonians is QMA-co
 <b>Speedup:</b> Superpolynomial <br>
 <b>Description:</b> As shown by 
 Freedman [<a href="#Freedman">42</a>,
-<a href="#Freedman2">41</a>], <i>et al.</i>, finding a certain additive approximation to the Jones polynomial of the plat closure of a braid at \( e^{i 2 \pi/5} \) is a BQP-complete problem. This result was reformulated and extended to \( e^{i 2 \pi/k} \) for arbitrary <i>k</i> by Aharonov <i>et al.</i> [<a href="#Aharonov1">4</a>,<a href="#Aharonov2">2</a>]. Wocjan and Yard further generalized this, obtaining a  quantum algorithm to estimate the HOMFLY polynomial [<a href="#Wocjan">93</a>], of which the Jones polynomial is a special case. Recent work has yielded quantum algorithms for estimating other topological invariants including Betti numbers [<a href="#CC24">510</a>] and Khovanov Homology [<a href="#CC25">511</a>]. (See also topological data analysis under <a href="#ML">machine learning</a>.) Aharonov <i>et al.</i> showed that, for planar graphs, quantum computers can in polynomial time estimate a certain additive approximation to the Tutte polynomial [<a href="#Aharonov3">3</a>], which is an object that includes Jones polynomials as a special case. It is not fully understood for what range of parameters the approximation obtained in [<a href="#Aharonov3">3</a>] is BQP-hard. (See also <a href="#part_func">partition functions</a>.) Polynomial-time quantum algorithms have also been discovered for additively approximating link invariants arising from quantum doubles of finite groups [<a href="#Krovi_Russell12">174</a>]. (This problem is not known to be BQP-hard.) As shown in [<a href="#Shor_Jordan">83</a>], the problem of finding a certain additive approximation to the Jones polynomial of the <em>trace</em> closure of a braid at  \( e^{i 2 \pi/5} \) is
+<a href="#Freedman2">41</a>], <i>et al.</i>, finding a certain additive approximation to the Jones polynomial of the plat closure of a braid at \( e^{i 2 \pi/5} \) is a BQP-complete problem. This result was reformulated and extended to \( e^{i 2 \pi/k} \) for arbitrary <i>k</i> by Aharonov <i>et al.</i> [<a href="#Aharonov1">4</a>,<a href="#Aharonov2">2</a>]. Wocjan and Yard further generalized this, obtaining a  quantum algorithm to estimate the HOMFLY polynomial [<a href="#Wocjan">93</a>], of which the Jones polynomial is a special case. Recent work has yielded quantum algorithms for estimating other topological invariants including Betti numbers [<a href="#CC24">510</a>] and Khovanov Homology [<a href="#CC25">511</a>]. (See also <a href="#topological_data_analysis">Topological Data Analysis</a>.) Aharonov <i>et al.</i> showed that, for planar graphs, quantum computers can in polynomial time estimate a certain additive approximation to the Tutte polynomial [<a href="#Aharonov3">3</a>], which is an object that includes Jones polynomials as a special case. It is not fully understood for what range of parameters the approximation obtained in [<a href="#Aharonov3">3</a>] is BQP-hard. (See also <a href="#part_func">partition functions</a>.) Polynomial-time quantum algorithms have also been discovered for additively approximating link invariants arising from quantum doubles of finite groups [<a href="#Krovi_Russell12">174</a>]. (This problem is not known to be BQP-hard.) As shown in [<a href="#Shor_Jordan">83</a>], the problem of finding a certain additive approximation to the Jones polynomial of the <em>trace</em> closure of a braid at  \( e^{i 2 \pi/5} \) is
  DQC1-complete.
 <br><br>
 
@@ -407,7 +413,7 @@ Freedman [<a href="#Freedman">42</a>,
 <br><br>
 <hr>
 
-<h2 id="ONML">Optimization, Numerics, and Machine Learning</h2>
+<h2 id="ONML">Optimization and Numerics</h2>
 
 <b>Algorithm:</b>Polynomial Quantum Speedups for Constraint Satisfaction Problems<br>
 <b>Speedup:</b> Polynomial <br>
@@ -441,7 +447,7 @@ algorithm to find the minimum of a quadratic form in <i>d</i> dimensions using <
 <b id="convex_optimization">Algorithm:</b> Convex Optimization<br>
 <b>Speedup:</b> Polynomial <br>
 <b>Description:</b>
-Remarkably general results in [<a href="#CML18">418</a>,<a href="#CMH19">419</a>,<a href="#AGG18">420</a>] give quantum speedups for convex optimization and volume estimation of convex bodies, as well as query complexity lower bounds. Roughly speaking these results show that for convex optimization and volume estimation in <i>d</i> dimensions one gets a quadratic speedup in <i>d</i> just as was found earlier for the special case of minimizing quadratic forms. As shown in [<a href="#Roetteler_quad">130</a>,<a href="#Montanaro_polynomials">146</a>], quadratic forms and multilinear polynomials in <i>d</i> variables over a finite field may be extracted with a factor of <i>d</i> fewer quantum queries than are required classically. In [<a href="#AG23">461</a>] a quantum algorithm is given that achieves a polynomial speedup for linear programming. There are also quantum speedups for combinatorial optimization problems that, relative to the natural topology of the search space, lack local optima other than the global optimum. In particular, single query quantum algorithms for finding the minima of basins based on Hamming  distance were given in [<a href="#Hogg">147</a>,<a href="#Hunziker_Meyer">148</a>,<a href="#MP09">223</a>]. Some no-go results on quantum speedup for general convex optimization in the presence of an oracle for gradients are given in [<a href="#GKN20">477</a>]. A quadratic speedup for convex optimization problems arising in the context of linear regression is given in [<a href="#CdW21">497</a>]. See also: <a href="#gradients">Gradient Estimation</a> and <a href="#semidefinite">Semidefinite Programming</a>.
+Remarkably general results in [<a href="#CML18">418</a>,<a href="#CMH19">419</a>,<a href="#AGG18">420</a>] give quantum speedups for convex optimization and volume estimation of convex bodies, as well as query complexity lower bounds. Roughly speaking these results show that for convex optimization and volume estimation in <i>d</i> dimensions one gets a quadratic speedup in <i>d</i> just as was found earlier for the special case of minimizing quadratic forms. As shown in [<a href="#Roetteler_quad">130</a>,<a href="#Montanaro_polynomials">146</a>], quadratic forms and multilinear polynomials in <i>d</i> variables over a finite field may be extracted with a factor of <i>d</i> fewer quantum queries than are required classically. In [<a href="#AG23">461</a>] a quantum algorithm is given that achieves a polynomial speedup for linear programming. There are also quantum speedups for combinatorial optimization problems that, relative to the natural topology of the search space, lack local optima other than the global optimum. In particular, single query quantum algorithms for finding the minima of basins based on Hamming  distance were given in [<a href="#Hogg">147</a>,<a href="#Hunziker_Meyer">148</a>,<a href="#MP09">223</a>]. Some no-go results on quantum speedup for general convex optimization in the presence of an oracle for gradients are given in [<a href="#GKN20">477</a>]. A quadratic speedup for convex optimization problems arising in the context of linear regression is given in [<a href="#CdW21">497</a>]. Quantum algorithms for stochastic convex optimization output a classical approximate minimizer using multivariate quantum mean estimation and variance reduction [<a href="#SZ23stochastic">673</a>]; later work improves the dimension dependence by controlling estimation error in every direction [<a href="#MOSZ25isotropic">674</a>]. For additive optimization error <i>&epsilon;</i>, at fixed dimension and problem parameters, these methods reduce stochastic-gradient query complexity from \(\Theta(\epsilon^{-2})\) to \(\widetilde{O}(\epsilon^{-1})\). They require coherent access to a gradient-sampling procedure and its inverse, implementable without QRAM when the input is a compact classical sampling program; the stated speedups concern query complexity. See also: <a href="#gradients">Gradient Estimation</a> and <a href="#semidefinite">Semidefinite Programming</a>.
 <br><br>
 
 <b>Algorithm:</b> Optimization by Decoded Quantum Interferometry<br>
@@ -451,35 +457,16 @@ Remarkably general results in [<a href="#CML18">418</a>,<a href="#CMH19">419</a>
 In [<a href="#JSW25">453</a>] a method called Decoded Quantum Interferometry (DQI) is introduced which reduces optimization problems to decoding problems using quantum Fourier transforms. This produces approximate optima, where the number of constraints satisfied is determined by the number of errors that can be decoded. If each constraint depends on a limited number of variables then the resulting decoding problem is for a classical LDPC code. These can be decoded from large numbers of errors using efficient classical algorithms such as belief propagation. Additional structure in the constraints also translates over to the decoding problem and can in some cases be exploited. In particular, certain problems of finding a degree <i>n</i> polynomial over a finite field \( \mathbb{F}_p \) that approximates as well as possible a given data set are reduced via DQI to decoding of Reed-Solomon codes. Because efficient classical algorithms are known that decode Reed-Solomon codes with many errors (half their distance), DQI achieves a very good approximation to the original polynomial regression problems, which is not known to be achievable by any classical polynomial time algorithm, thus achieving apparent exponential speedup. Improved quantum decoding methods, which yield an expansion in the parameter regime for which DQI can satisfy all constraints in the OPI problem were introduced in [<a href="#CT24">534</a>]. An apparent superpolynomial speedup by DQI for a problem related to algebraic geometry codes is given in [<a href="#GJ25">547</a>]. A limitation on the the performance of DQI applied to MaxCut is proven in [<a href="#P25">545</a>]. A generalization of DQI for preparing Gibbs states and low energy eigenstates of Hamiltonians is given in [<a href="#SLS25">546</a>]. The results of [<a href="#SOK24">454</a>] giving a quartic speedup for a problem of planted inference and the results of [<a href="#YZ24">455</a>] giving an exponential separation between quantum and classical query complexity for a random oracle, although not originally phrased as quantum optimization algorithms, bear close relationships to DQI. DQI is a quantum algorithm built upon Regev's reduction [<a href="#Regev_lattice">78</a>,<a href="#Aharonov_Tashma">5</a>], and as such, can benefit from recent insights into this reduction, such as [<a href="#CT23">548</a>,<a href="#BCT25">549</a>,<a href="#BH25">550</a>,<a href="#BC25">551</a>].
 <br><br>
 
-<b>Algorithm:</b> Linear Systems<br>
+<b id="linear_systems">Algorithm:</b> Linear Systems<br>
 <b>Speedup:</b> Superpolynomial<br>
 <b>Implementation:</b> <a href="https://short.classiq.io/hhl">Classiq (HHL)</a>, <a href="https://short.classiq.io/qsvt_inversion">Classiq (QSVT)</a>, <a href="https://github.com/quantumlib/Cirq/blob/main/examples/grover.py">Cirq (HHL)</a>, <a href="https://pennylane.ai/qml/demos/linear_equations_hhl_qrisp_catalyst">Qrisp/Pennylane (HHL)</a><br>
 <b>Description:</b> We are given oracle access to an \( n \times n \) matrix <i>A</i> and some description of a vector <i>b</i>. We wish to find some property of <i>f(A)b</i> for some efficiently computable function <i>f</i>.  Suppose <i>A</i> is a Hermitian matrix with  <i>O</i>(polylog <i>n</i>) nonzero entries in each row and condition number <i>k</i>. As shown in [<a href="#HHL08">104</a>], a quantum computer can in \( O(k^2 \log n) \)
-time compute to polynomial precision various expectation values of operators with respect to the vector <i>f(A)b</i> (provided that a quantum state proportional to <i>b</i> is efficiently constructable). For certain functions, such as <i>f(x)=1/x</i>, this procedure can be extended to non-Hermitian and even non-square <i>A</i>. The runtime of this algorithm was subsequently improved to \( O(k \log^3 k \log n) \) in [<a href="#Ambainis_linear">138</a>]. Exponentially improved scaling of runtime with precision was obtained in [<a href="#CKS15">263</a>]. Further improvement was achieved in [<a href="#CYS22">494</a>]. Some methods to extend this algorithm to apply to non-sparse matrices have been proposed [<a href="#KP16">309</a>,<a href="#WZP17">402</a>], although these require certain partial sums of the matrix elements to be pre-computed. Extensions of this quantum algorithm have been applied to problems of estimating electromagnetic scattering crossections [<a href="#CJS13">249</a>] (see also [<a href="#CJO17">369</a>] for a different approach), solving linear differential equations [<a href="#Berry10">156</a>, <a href="#MP16">296</a>], estimating electrical resistance of networks [<a href="#Wang14">210</a>], computational chemistry [<a href="#BRJ23">543</a>], least-squares curve-fitting [<a href="#Wiebe_Braun_Lloyd12">169</a>], solving Toeplitz systems [<a href="#WYPGW16">297</a>], and machine learning [<a href="#LMR13">214</a>,<a href="#LGZ14">222</a>,<a href="#LMR13b">250</a>,<a href="#RML13">251</a>,<a href="#KP16">309</a>]. However, the linear-systems-based quantum algorithms for recommendation systems [<a href="#KP16">309</a>] and principal component analysis [<a href="#LMR13b">250</a>] were subsequently "dequantized" by Tang [<a href="#Tang18a">400</a>, <a href="#Tang18b">401</a>]. That is, Tang obtained polynomial time classical randomized algorithms for these problems, thus proving that the proposed quantum algorithms for these tasks do not achieve exponential speedup. Some limitations of the quantum machine learning algorithms based on linear systems are nicely summarized in [<a href="#Aa15">246</a>]. Quantum linear-system methods have also been investigated for discrete mathematics problems, including recovery of planted maximum independent sets under additional structural assumptions [<a href="#Li25">558</a>], Boolean and finite-field polynomial-system solving [<a href="#CG22">539</a>, <a href="#CGY25">540</a>, <a href="#DGG23">541</a>], graph drawing through Tutte embeddings [<a href="#FGI23">559</a>], and linear systems arising from graph families [<a href="#SDC26">560</a>], with the prospects for speedup depending on instance parameters and the cost of extracting the desired output. In [<a href="#Ta-Shma13">220</a>] it was  shown that quantum computers can invert well-conditioned  \( n \times n \) matrices using only \( O( \log n ) \) qubits, whereas the best classical algorithm uses order \( \log^2 n \) bits. Subsequent improvements to this quantum algorithm are given in [<a href="#FL16">279</a>]. Variants of the linear systems problem, including the computation of Moore-Penrose pseudoinverses, can be obtained as special cases of the quantum singular value transformation [<a href="#GSLW19">433</a>]. For graph Laplacians, <a href="#graph_sparsification">graph sparsification</a> gives a polynomial query speedup for producing an explicit classical approximate solution vector [<a href="#AdW22">566</a>].
+time compute to polynomial precision various expectation values of operators with respect to the vector <i>f(A)b</i> (provided that a quantum state proportional to <i>b</i> is efficiently constructable). For certain functions, such as <i>f(x)=1/x</i>, this procedure can be extended to non-Hermitian and even non-square <i>A</i>. The runtime of this algorithm was subsequently improved to \( O(k \log^3 k \log n) \) in [<a href="#Ambainis_linear">138</a>]. Exponentially improved scaling of runtime with precision was obtained in [<a href="#CKS15">263</a>]. Further improvement was achieved in [<a href="#CYS22">494</a>]. Some methods to extend this algorithm to apply to non-sparse matrices have been proposed [<a href="#KP16">309</a>,<a href="#WZP17">402</a>], although these require certain partial sums of the matrix elements to be pre-computed. Extensions of this quantum algorithm have been applied to problems of estimating electromagnetic scattering crossections [<a href="#CJS13">249</a>] (see also [<a href="#CJO17">369</a>] for a different approach), solving linear differential equations [<a href="#Berry10">156</a>, <a href="#MP16">296</a>], estimating electrical resistance of networks [<a href="#Wang14">210</a>], computational chemistry [<a href="#BRJ23">543</a>], least-squares curve-fitting [<a href="#Wiebe_Braun_Lloyd12">169</a>], solving Toeplitz systems [<a href="#WYPGW16">297</a>], and machine learning, including <a href="#regression">regression</a> and <a href="#quantum_kernels">least-squares classification</a> [<a href="#RML13">251</a>,<a href="#SSP16">338</a>,<a href="#ZFF15">339</a>,<a href="#KP17">359</a>]. For low-rank matrices, classical algorithms with corresponding sampling and query access can sample from approximate solutions or estimate individual solution entries with polylogarithmic dependence on matrix dimensions, although their costs depend polynomially on rank, conditioning, and inverse error [<a href="#CGL20linear">678</a>,<a href="#GST22regression">644</a>,<a href="#BT24dequantization">677</a>]. Related dequantizations apply to recommendation and principal-component algorithms [<a href="#Tang18a">400</a>,<a href="#Tang18b">401</a>,<a href="#CGL20">421</a>]. These comparisons depend on data access, conditioning, and output requirements; see <a href="#pca_recommendation">Principal Component Analysis and Recommendation Systems</a> and [<a href="#Aa15">246</a>]. Quantum linear-system methods have also been investigated for discrete mathematics problems, including recovery of planted maximum independent sets under additional structural assumptions [<a href="#Li25">558</a>], Boolean and finite-field polynomial-system solving [<a href="#CG22">539</a>, <a href="#CGY25">540</a>, <a href="#DGG23">541</a>], graph drawing through Tutte embeddings [<a href="#FGI23">559</a>], and linear systems arising from graph families [<a href="#SDC26">560</a>], with the prospects for speedup depending on instance parameters and the cost of extracting the desired output. In [<a href="#Ta-Shma13">220</a>] it was  shown that quantum computers can invert well-conditioned  \( n \times n \) matrices using only \( O( \log n ) \) qubits, whereas the best classical algorithm uses order \( \log^2 n \) bits. Subsequent improvements to this quantum algorithm are given in [<a href="#FL16">279</a>]. Variants of the linear systems problem, including the computation of Moore-Penrose pseudoinverses, can be obtained as special cases of the quantum singular value transformation [<a href="#GSLW19">433</a>]. For graph Laplacians, <a href="#graph_sparsification">graph sparsification</a> gives a polynomial query speedup for producing an explicit classical approximate solution vector [<a href="#AdW22">566</a>].
 <br><br>
 
 <b>Algorithm:</b> Estimating Determinants and Other Spectral Sums<br>
 <b>Speedup:</b> Superpolynomial<br>
 <b>Description:</b> Let <i>A</i> be a matrix of dimension \( 2^n \times 2^n \). Suppose <i>A</i> is Hermitian and has only poly(<i>n</i>) nonzero entries per row. Given an oracle for these nonzero entries, the unitary \( e^{-i A t} \) can be approximated by a quantum circuit with only poly(<i>n,t</i>) gates using standard techniques for Hamiltonian simulation. Through the use of such unitary time evolutions, Kitaev's phase estimation algorithm allows an approximate measurement in the eigenbasis of <i>A</i>. If we apply such a measurement to the maximally mixed state, we will sample uniformly from the eigenvalues of <i>A</i>. Such samples can be used for Monte Carlo estimations of spectral sums, that is, sums of the form \( \sum_{i=1}^{2^n} f(\lambda_i) \) where <i>f</i> is a function of interest and \(\lambda_1, \ldots, \lambda_{2^n} \) are the eigenvalues of <i>A</i>. In particular, taking \( f(\lambda) = \log (\lambda) \) one can express the logarithm of the determinant of <i>A</i> as a spectral sum. Computing such a sum classically has worst case computational cost that is exponential in \( n \). Thus the above method using phase estimation on maximally mixed states, proposed in [<a href="#LS20">527</a>], constitutes a superpolynomial quantum speedup. Further exposition and analysis of this method was later given in [<a href="#GLM25">528</a>].
-<br><br>
-
-<b id="ML">Algorithm: </b> Machine Learning <br>
-<b>Speedup:</b> Varies<br>
-<b>Implementation:</b> <a href="https://short.classiq.io/qsvm">Classiq (QSVM)</a>, <a href="https://short.classiq.io/autoencoder">Classiq (Autoencoder)</a>, <a href="https://pennylane.ai/qml/demos/tutorial_variational_classifier">PennyLane</a><br>
-<b>Description:</b> 
-Machine learning encompasses a wide variety of computational problems and can be attacked by a wide variety of algorithmic techniques. This
-entry summarizes quantum algorithmic techniques for improved machine learning. Many of the quantum algorithms here are cross-listed under other headings. In [<a href="#LMR13">214</a>,<a href="#LMR13b">250</a>,<a href="#RML13">251</a>,<a href="#KP16">309</a>,<a href="#SSP16">338</a>,<a href="#ZFF15">339</a>,<a href="#KP17">359</a>,<a href="#ZPK19">403</a>], quantum algorithms for solving linear systems [<a href="#HHL08">104</a>] are applied to speed up cluster-finding, principal component analysis, binary classification, training of neural networks, and various forms of regression, provided the data satisfies certain conditions. (See also [<a href="#GSLW19">433</a>] for subsequent improvements to quantum principal component analysis.) However, a number of quantum machine learning algorithms based on linear systems have subsequently been "dequantized". Specifically, Tang showed in [<a href="#Tang18a">400</a>, <a href="#Tang18b">401</a>] that the problems of recommendation systems and principal component analysis solved by the quantum algorithms of [<a href="#RML13">251</a>,<a href="#KP16">309</a>] can in fact also be solved in polynomial time randomized classical algorithms. The works [<a href="#LGZ14">222</a>,<a href="#MGB22">487</a>,<a href="#AMS24">488</a>,<a href="H22">489</a>,<a href="#BSG24">490</a>] give quantum algorithms for topological data analysis by persistent homology. A cluster-finding method not based on the linear systems algorithm of [<a href="#HHL08">104</a>] is given in [<a href="#WKS15">336</a>].  The papers [<a href="#PL12">192</a>,<a href="#NDRM08">195</a>,<a href="#CLGOR16">344</a>,<a href="#AH15">345</a>,<a href="#BRRP16">346</a>,<a href="#AARBM16">348</a>] explore the use of adiabatic optimization techniques for the training of classifiers. In [<a href="#SLE23">456</a>] quantum Ising machines are used for the training of classical neural networks. In [<a href="#WKS14">221</a>], a method is proposed for training Boltzmann machines by manipulating coherent quantum states with amplitudes proportional to the Boltzmann weights. Polynomial speedups can be obtained by applying Grover search and related techniques such as amplitude amplification to amenable subroutines of state of the art classical machine learning algorithms. See, for example [<a href="#ABG07">358</a>,<a href="#ABG13">340</a>,<a href="#WKS16">341</a>,<a href="#PDMMB14">342</a>,<a href="#DCLT08">343</a>]. Other quantum machine learning algorithms not falling into one of the above categories include [<a href="#YBLL14">337</a>,<a href="#WG17">349</a>]. Some limitations of quantum machine learning algorithms are nicely summarized in [<a href="#Aa15">246</a>]. Many other quantum query algorithms that extract hidden structure of the black-box function could be cast as machine learning algorithms. See for example [<a href="#Montanaro_polynomials">146</a>,<a href="#Childs_nonlinear">23</a>,<a href="#Bernstein_Vazirani">11</a>,<a href="#Wocjan_nonlinear">31</a>,<a href="#DHIS13">212</a>]. Query algorithms for learning the majority and "battleship" functions are given in [<a href="#HMPPR03">224</a>]. Large quantum advantages for learning from noisy oracles are given in [<a href="#CSS14">236</a>,<a href="#HR11">237</a>]. In [<a href="#LAT20">428</a>] quantum kernel estimation is used to implement a support-vector classifier solving a learning problem that is provably as hard as discrete logarithm. Several recent review articles [<a href="#Ad15">299</a>,<a href="#SSP14">332</a>,<a href="#BWPRWL16">333</a>] and a book [<a href="#QMLbook">331</a>] are available which summarize the state of the field. There is a related body of work, not strictly within the standard setting of quantum algorithms, regarding quantum learning in the case that the data itself is quantum coherent. See <i>e.g.</i> [<a href="#BJ99">350</a>,<a href="#ABG06">334</a>,<a href="#DTB16">335</a>,<a href="#AW17">351</a>,<a href="#SG04">352</a>,<a href="#AW16">353</a>,<a href="#MSW16">354</a>,<a href="#BCDFP10">355</a>,<a href="#SCJ01">356</a>,<a href="#SC02">357</a>].
-<br><br>
-
-<a id="tensor_pca"></a>
-<b>Algorithm: </b> Tensor Principal Component Analysis and Planted Inference <br>
-<b>Speedup:</b> Polynomial (up to quartic)<br>
-<b>Description:</b>
-Tensor principal component analysis asks us to recover a planted direction from a noisy tensor \(T = \lambda v_{\mathrm{sig}}^{\otimes p} + G\), where <i>G</i> is symmetrized Gaussian noise and \(v_{\mathrm{sig}}\) is an <i>N</i>-dimensional vector of magnitude \(\sqrt{N}\). At suitable signal strengths, a quantum algorithm achieves a quartic speedup over classical spectral algorithms while using polynomial space [<a href="#H19">424</a>]. A general framework uses the Kikuchi method: lifting the data to increasingly large matrices permits detection of weaker signals at greater computational cost. Quantum algorithms encode these matrices as Hamiltonians and combine Hamiltonian simulation, phase estimation, and amplitude amplification. Preparing a guiding state with enhanced overlap on the informative eigenspace is central to obtaining the quartic speedup. This framework also gives nearly quartic speedups for noisy planted <i>k</i>XOR, a problem of detecting hidden structure in noisy parity constraints [<a href="#SOK24">454</a>].
-<br><br>
-Schmidhuber and Zlokapa extend the method to certain hypergraph stochastic-block models, distinguishing hypergraphs with planted communities from unstructured random hypergraphs [<a href="#SZ25">589</a>]. For their even-order models with \(p\geq4\) and a fixed number of communities, suitable parameter regimes give a nearly quartic speedup over the classical Kikuchi algorithm, with superpolynomial space savings when the hierarchy level grows. The result concerns detection; a corresponding quantum speedup for recovering the community labels remains open. Lower bounds for low-coordinate-degree functions match the classical detection threshold up to logarithmic factors; they do not prove optimality against all classical algorithms. Further work supplies explicit circuit constructions and resource estimates, improves guiding-state preparation, extends recovery to sparse tensor PCA and tensor completion, and extends detection to asymmetric tensors [<a href="#Fontana25">590</a>].
-<br><br>
-These comparisons depend on the best known classical algorithms. Sharper Kikuchi-matrix bounds improve the signal-strength versus runtime tradeoff for tensor PCA [<a href="#KX26">591</a>]. A separate classical advance reduces the planted <i>k</i>XOR speedup to approximately quadratic for sufficiently large constant even <i>k</i>, while leaving a nearly quartic advantage for small orders such as \(k=4\) and retaining a quantum space advantage [<a href="#GHOS26">592</a>]. More recent proposals for further quantum acceleration of tensor PCA remain conditional on unproved spectral-density assumptions in light of the improved classical bounds [<a href="#H26Tensor">593</a>].
 <br><br>
 
 <b>Algorithm:</b> Solving Linear Differential Equations<br>
@@ -500,7 +487,7 @@ These comparisons depend on the best known classical algorithms. Sharper Kikuchi
 
 
 
-<b>Algorithm:</b> Computing the Principal Eigenvector<br>
+<b id="principal_eigenvector">Algorithm:</b> Computing the Principal Eigenvector<br>
 <b>Speedup:</b> Polynomial<br>
 <b>Description:</b> Given query access to the matrix elements of a \( d \times d \) Hermitian matrix <i>A</i>, our problem is to obtain the principal eigenvector of <i>A</i>, that is, the eigenvector corresponding to the largest eigenvalue. If we wished to obtain this eigenvector as a quantum state then this would be equivalent to the ground state problem. However, we instead want a classical description of the eigenvector. Quantum algorithms solving this and some related problems are given in [<a href="#CGW24">462</a>]. The quantum of [<a href="#CGW24">462</a>] runs in time \( \widetilde{O}(d^{3/2}) \) whereas the best classical algorithm runs in time \( \widetilde{O}(d^2) \).
 <br><br>
@@ -520,6 +507,58 @@ These comparisons depend on the best known classical algorithms. Sharper Kikuchi
 <b>Implementation:</b> <a href="https://github.com/marekgluza/DBQITE/blob/main/README.md">Numpy</a>, <a href="https://github.com/qiboteam/boostvqe">Qibo</a>, <a href="https://qrisp.eu/reference/Algorithms/QITE.html">Qrisp</a><br>
 <b>Description:</b> Double-bracket flows (DBF) are non-unitary matrix-valued differential equations whose stable equilibria arise as unitary rotations of the input matrix and can encode solutions to optimization problems, linear programming, QR decomposition, sorting and others [<a href="#HM12">521</a>]. In [<a href="#G24">522</a>], Gluza proposed to use group-commutators to implement linear discretizations of these equations in the Hamiltonian simulation oracle model of the input matrix and described convergence properties of recursive quantum algorithm for matrix diagonalization that approximates the Glazek-Wilson-Wegner DBF but has an inefficient runtime. In [<a href="#GST24">524</a>] Gluza et al. showed that imaginary-time evolution is the Brockett DBF and gave a quantum algorithm DB-QITE converging to the ground-state, with exponential rate in the number of recursive steps if system size is fixed, ground-state unique and initialization has a non-trivial overlap with it. (See also [<a href="#RPP22">523</a>].) In [<a href="#STS25">526</a>] Suzuki et al. proved unitary synthesis formulas for quantum signal processing via polynomials using the Hamiltonian simulation oracle and gave a quantum algorithm DB-QSP with exponential runtime in the degree of Hamiltonian but not involving post-selection. The common feature of these algorithms is the use of approximations to exponentials of commutators by product formulas, synthesis of unitaries without auxiliary qubits and exponential convergence to fix-points. DBFs are Riemannian-gradient descent flows on the unitary manifold which explains the appearance of commutators (exponentials of commutators are Riemannian gradients on the unitary manifold) and exponential convergence to fix-points (gradient descent algorithms converge with linear exponent) [<a href="#ZSX25">525</a>]. Double-bracket quantum algorithms in some cases have very high depth due to their recursive construction. Methods for reducing the circuit depth of double-bracket quantum algorithms, at the expense of greater qubit requirements, are given in [<a href="#SGTN25">519</a>] by using methods in [<a href="#LMR13b">250</a>, <a href="#WLLHMDL23">520</a>].
 
+<br><br>
+
+<hr>
+
+<h2 id="ML">Machine Learning</h2>
+
+<b id="regression">Algorithm:</b> Regression and Data Fitting <br>
+<b>Speedup:</b> Polynomial query speedups; runtime depends on data access<br>
+<b>Description:</b> Given a classical data matrix and response values, the task is to fit a model or predict its response at a new point. Quantum linear-systems algorithms and singular-value transformations provide methods for least-squares fitting [<a href="#Wiebe_Braun_Lloyd12">169</a>,<a href="#KP17">359</a>], linear prediction [<a href="#SSP16">338</a>], and Gaussian-process regression [<a href="#ZFF15">339</a>]. Their costs depend on conditioning, precision, and coherent access to the data; methods based on amplitude-encoded data generally assume efficient state preparation, often implemented using QRAM. Preparing a state encoding fitted coefficients does not by itself output those coefficients classically. Algorithms addressing classical coefficient output and fit-quality estimation are given in [<a href="#Wang17regression">642</a>], while norm-constrained regression admits polynomial quantum query speedups with corresponding lower bounds [<a href="#CdW21">497</a>]. More general regression algorithms use quantum leverage-score estimation and importance sampling to select a small weighted subset of the data, followed by classical optimization; this gives up to a quadratic improvement in dependence on the number of data points for suitable losses in a model with coherent data queries and QRAM workspace [<a href="#LJ26regression">643</a>]. These bounds exclude constructing the input-access structures; loading a newly supplied dataset can erase the improvement in its size. Classical algorithms with corresponding sampling and query access reproduce low-rank regression guarantees with polynomial overhead [<a href="#CGL20linear">678</a>,<a href="#GST22regression">644</a>], with subsequent classical singular-value transformation algorithms improving the polynomial bounds [<a href="#BT24dequantization">677</a>]. Thus polylogarithmic dependence on the data size alone does not establish an exponential speedup. See also <a href="#linear_systems">Linear Systems</a> and <a href="#convex_optimization">Convex Optimization</a>.
+<br><br>
+
+<b id="clustering">Algorithm:</b> Clustering and Nearest-Neighbor Classification <br>
+<b>Speedup:</b> Polynomial query speedups; runtime depends on data access<br>
+<b>Description:</b> Given a set of classical data vectors, clustering seeks representative centers or a partition into groups, while nearest-neighbor classification assigns a label to a new point using nearby labeled examples. Quantum algorithms combine distance estimation with Grover search, minimum finding, and amplitude amplification to reduce queries to distance or data oracles [<a href="#ABG07">358</a>,<a href="#ABG13">340</a>,<a href="#LMR13">214</a>,<a href="#WKS15">336</a>]. The <i>q</i>-means algorithm approximately implements Lloyd's iterations for <i>k</i>-means and returns classical descriptions of the centers, assuming the data is stored in QRAM [<a href="#KLLP19qmeans">645</a>]. Its polylogarithmic dependence on the number of points is also attainable classically for an approximate iteration; an improved quantum algorithm uses multivariate amplitude estimation and QRAM to obtain polynomial improvements in other parameters [<a href="#CDLT25qmeans">646</a>]. These results concern approximate iterations, rather than finding a globally optimal clustering. Another approach constructs a <em>coreset</em>, a small weighted subset that approximately preserves the clustering cost for every choice of centers, and then applies a classical clustering algorithm to it. Quantum coreset construction gives polynomial query speedups for <i>k</i>-median and <i>k</i>-means using coherent point queries and QRAM workspace [<a href="#XCLJ23coresets">647</a>]. These access models exclude loading the input dataset; including that cost can eliminate an improvement in dependence on the number of points. For methods based on amplitude encoding, comparable classical sampling access can remove proposed exponential advantages [<a href="#Tang18b">401</a>].
+<br><br>
+
+<b id="pca_recommendation">Algorithm:</b> Principal Component Analysis and Recommendation Systems <br>
+<b>Speedup:</b> Polynomial query speedups (up to quartic)<br>
+<b>Description:</b> Given a classical data matrix, the tasks considered here include estimating dominant eigenvalues and sampling classical indices from principal-component distributions; a related recommendation task samples items for a specified user from a low-rank approximation to a preference matrix. Quantum algorithms use density-matrix exponentiation and phase estimation [<a href="#LMR13b">250</a>], or singular-value estimation and transformation [<a href="#KP16">309</a>,<a href="#GSLW19">433</a>], to access dominant components or sample recommendations. Preparing a quantum principal-component state is an intermediate step; a classical-output task must include the required measurements or extraction of coefficients. These methods assume efficient preparation of data states, commonly through QRAM, and explicitly listing a full principal vector incurs an additional output cost [<a href="#Aa15">246</a>]. Tang gave classical algorithms for recommendation and principal-component tasks under corresponding sampling and query assumptions [<a href="#Tang18a">400</a>,<a href="#Tang18b">401</a>]. Subsequent work developed a general classical framework for low-rank singular-value transformation [<a href="#CGL20">421</a>], reduced its polynomial overhead [<a href="#BT24dequantization">677</a>], and extended dequantization to approximate sampling access [<a href="#LeGall25robust">648</a>]. These results remove the general exponential speedup claimed from dimension dependence alone, while permitting polynomial advantages. A recent result proves a nearly quartic worst-case query separation for sampling from the top principal component, comparing quantum QRAM access with classical sampling and query access [<a href="#CHKO26quartic">649</a>]. This is a separation in query complexity; constructing the data-access structures is an additional cost in a runtime comparison for a newly supplied matrix. For algorithms returning an explicit classical eigenvector, see <a href="#principal_eigenvector">Computing the Principal Eigenvector</a>; the average-case recovery problems in <a href="#tensor_pca">Tensor Principal Component Analysis and Planted Inference</a> have different guarantees.
+<br><br>
+
+<b id="quantum_kernels">Algorithm:</b> Support-Vector Machines and Quantum Kernels <br>
+<b>Speedup:</b> Superpolynomial for specified learning problems<br>
+<b>Implementation:</b> <a href="https://short.classiq.io/qsvm">Classiq (QSVM)</a><br>
+<b>Description:</b> Given labeled classical examples, the task is to predict the class of a new example. Quantum linear-system algorithms implement least-squares support-vector classification by preparing model parameters in a quantum state and measuring a classification score [<a href="#RML13">251</a>]. Their fast data access assumes efficiently prepared amplitude encodings, typically using QRAM, and favorable rank and condition-number bounds. Under corresponding classical sampling and query access, these low-rank linear-algebra-based classifiers admit classical dequantizations [<a href="#CGL20">421</a>]. Foundational quantum-kernel proposals map each classical input to a quantum feature state, estimate state overlaps or other features, and supply the resulting kernel to a classical learning algorithm [<a href="#SK19features">650</a>,<a href="#HCT19features">675</a>]. Efficient feature circuits allow this approach without QRAM. Liu, Arunachalam, and Temme construct a classification problem with ordinary classical training examples for which such a quantum kernel classifier learns efficiently, while no efficient classical learner predicts appreciably better than chance under a discrete-logarithm hardness assumption [<a href="#LAT20">428</a>]. Projected quantum kernels provide further constructions and a framework for comparing classical and quantum prediction errors [<a href="#HBBBNM21">651</a>]. Related shadow models use quantum computation during training and permit entirely classical prediction afterward, with learning separations under cryptographic assumptions [<a href="#JGMMD24">652</a>]. These results concern specified learning problems: a difficult-to-compute kernel alone does not establish a learning advantage [<a href="#HBBBNM21">651</a>], and exponential concentration of kernel values can make accurate estimation prohibitively expensive [<a href="#TWCH24">653</a>]. See also <a href="#regression">Regression and Data Fitting</a>.
+<br><br>
+
+<b id="topological_data_analysis">Algorithm:</b> Topological Data Analysis <br>
+<b>Speedup:</b> Polynomial to superpolynomial, depending on the problem and promises<br>
+<b>Description:</b> Given a classical description of a simplicial complex, such as the clique complex of a graph, quantum algorithms estimate Betti numbers, which count independent holes of each dimension [<a href="#LGZ14">222</a>], and persistent Betti numbers, which count features surviving between two scales [<a href="#AMS24">488</a>,<a href="#H22">489</a>]. The algorithms prepare superpositions of simplices and use Hamiltonian simulation, phase estimation, or polynomial filtering of boundary operators and combinatorial Laplacians to produce classical estimates. Subsequent analyses provide improved circuits, resource estimates, and classical comparisons [<a href="#MGB22">487</a>,<a href="#BSG24">490</a>,<a href="#ABCHHSU25">654</a>]. The original proposal uses QRAM; explicit quantum-walk circuits can instead use a classically specified graph [<a href="#HCH26">655</a>]. Runtime depends on spectral gaps, simplex preparation, and the requested accuracy; estimating a Betti number normalized by the number of simplices to constant additive error is a different task from estimating the unnormalized number to constant additive or relative error. Under appropriate promises, polynomial speedups and potential superpolynomial speedups occur in different regimes [<a href="#MGB22">487</a>,<a href="#BSG24">490</a>]. A related harmonic-persistence problem asks whether a succinctly classically specified harmonic representative of a hole has appreciable overlap with the harmonic subspace of a larger weighted clique complex. With gap and overlap promises this problem is in BQP and is BQP<sub>1</sub>-hard, giving a superpolynomial speedup if BQP<sub>1</sub> is not contained in BPP; it is not identical to conventional persistence [<a href="#GSKDH26">656</a>].
+<br><br>
+
+<b id="neural_probabilistic_models">Algorithm:</b> Neural Networks and Probabilistic Models <br>
+<b>Speedup:</b> Polynomial to superpolynomial for specified tasks; general neural-network training speedup unknown<br>
+<b>Implementation:</b> <a href="https://short.classiq.io/autoencoder">Classiq (Autoencoder)</a>, <a href="https://pennylane.ai/qml/demos/tutorial_variational_classifier">PennyLane</a><br>
+<b>Description:</b> Given classical examples or a classically specified probabilistic model, the tasks include learning parameters, predicting labels, and sampling conditional distributions. For Bayesian networks with bounded indegree, quantum rejection sampling constructs explicit circuits and quadratically improves the dependence on the probability of the observed evidence relative to classical rejection sampling [<a href="#LYC14Bayes">657</a>]. For certain cryptographically defined distributions, Shor's discrete-logarithm algorithm recovers a hidden key from ordinary classical samples and outputs an efficient classical sampler [<a href="#SSHE21distributions">666</a>] or probability evaluator [<a href="#PSES23density">667</a>]; no polynomial-time classical learner exists under the decisional Diffie&ndash;Hellman assumption. For certain quantum generative models specified classically, parent-Hamiltonian preparation using phase estimation enables polynomial-time conditional-probability and gradient estimation that would be classically intractable if BPP differs from BQP [<a href="#GZD18generative">669</a>]. These constructions avoid QRAM and retain their advantage after reading the input; the last result requires suitable spectral gaps and state overlaps and does not establish efficient convergence of full training. Perceptron algorithms use search and amplitude amplification to accelerate training subroutines [<a href="#WKS16">341</a>], while Boltzmann-machine gradient estimation uses coherent Gibbs-state preparation and amplitude estimation, with costs depending on preparation success probabilities and coherent data access [<a href="#WKS14">221</a>]. Related methods address inference in Markov logic networks [<a href="#WG17">349</a>] and Bayesian neural networks [<a href="#ZPK19">403</a>]. Algorithms for feedforward and convolutional networks approximate forward and backward passes using inner-product estimation and QRAM [<a href="#AHKZ20NN">658</a>,<a href="#KLP20CNN">659</a>]. Their bounds depend on precision and data-dependent norms and assume efficient QRAM access; loading arbitrary data and weights must be included in a full runtime comparison, and classical counterparts can match the network-dimension dependence in [<a href="#AHKZ20NN">658</a>]. These subroutine bounds do not establish a general speedup for complete training. Foundational model proposals include variational circuits trained on classical examples [<a href="#MNF18circuit">676</a>] and quantum Boltzmann machines modeling classical data with a quantum Gibbs distribution [<a href="#AARBM16">348</a>]; neither establishes a general computational speedup for training. For broader context, see [<a href="#BWPRWL16">333</a>]. See also <a href="#adiabatic">Adiabatic Algorithms</a> and the stochastic-optimization results under <a href="#convex_optimization">Convex Optimization</a>.
+<br><br>
+
+<b id="reinforcement_learning">Algorithm:</b> Reinforcement Learning <br>
+<b>Speedup:</b> Polynomial query speedups; runtime depends on access model<br>
+<b>Description:</b> An agent learns a policy for choosing actions to maximize cumulative reward in a classical environment. Quantum walks can quadratically accelerate an agent's internal deliberation in the projective-simulation framework [<a href="#PDMMB14">342</a>]. A different approach assumes coherent access to the environment through a reversible simulator of its transitions and rewards [<a href="#DTB16">335</a>]. With such a generative model for a discounted Markov decision process, quantum mean estimation and maximum finding improve the query complexity of approximating a classical policy or value function, with polynomial advantages in accuracy, effective horizon, or action-space size [<a href="#WSKKR21RL">660</a>]. Comparable runtime bounds require unit-cost simulator calls and quantum random access memory (QRAM); constructing the simulator and loading stored transition data are additional costs. Quantum policy-gradient algorithms also reduce the number of coherent environment interactions under suitable regularity conditions [<a href="#JCOD23Policy">661</a>]. These assumptions require more access than ordinary sampled trajectories from a physical environment. A related rigorous result uses quantum estimation and infrequent policy updates to achieve polylogarithmic regret in the number of episodes for tabular and linear-mixture models under the specified coherent-oracle assumptions [<a href="#ZHXLW24RL">662</a>]; this concerns cumulative reward rather than a reduction in total runtime. See also <a href="#probability_distributions">Properties of Probability Distributions</a> for nested expectation estimation, including optimal-stopping values at fixed horizon.
+<br><br>
+
+<b id="learning_functions">Algorithm:</b> Learning Classical Functions from Queries and Examples <br>
+<b>Speedup:</b> Polynomial to superpolynomial, depending on the access model<br>
+<b>Description:</b> Given an unknown classical function <i>f</i>, the task is to identify it or output a classical hypothesis that predicts its values under a specified input distribution. Input access may consist of ordinary classical examples or a membership oracle that evaluates <i>f</i>, queried coherently by the quantum algorithm as \( |x,b\rangle\mapsto|x,b\oplus f(x)\rangle \). Fourier transforms and amplitude amplification give quadratic query improvements for learning cyclic intervals of fixed length from membership queries [<a href="#HMPPR03">224</a>]. For exact learning from membership queries, quantum and classical query complexities are polynomially related; nevertheless, Simon's algorithm combined with cryptographic constructions gives a polynomial-time quantum learner for concept classes that cannot be efficiently learned classically if one-way functions exist [<a href="#SG04">352</a>]. With fresh hidden randomness inside a coherently queried classical oracle, stronger query separations are possible: a variant of Simon's problem that redraws the function values on its cosets at each call remains quantumly learnable with polynomially many queries, while classical queries reveal no information about the period [<a href="#HR11">237</a>]. Computational learning advantages also occur with ordinary classical training examples, without QRAM. A general construction learns parity functions of quantumly computed features using classical Gaussian elimination, separating quantum from classical learning and prediction under suitable average-case hardness assumptions even with polynomial randomized advice [<a href="#YIM26learning">670</a>]. For predicting expectation values of unknown observables from classical descriptions of efficiently preparable states and numerical labels, <a href="#hamiltonian_simulation">Hamiltonian simulation</a> supplies features for classical sparse regression; some such families are efficiently quantum learnable but not classically learnable unless \(\mathrm{BQP}\subseteq\mathrm{P/poly}\) [<a href="#MGD26observables">668</a>]. An important limitation is that even allowing quantum examples does not improve distribution-free probably approximately correct (PAC) and agnostic sample complexities by more than constant factors [<a href="#AW16">353</a>]. For a review of quantum learning theory, see [<a href="#AW17">351</a>]. See also <a href="#bernstein_vazirani">Bernstein&ndash;Vazirani and Goldreich&ndash;Levin</a>, <a href="#hidden_nonlinear">Hidden Nonlinear Structures</a>, and <a href="#gradients">Gradient Estimation and Learning Polynomials</a>.
+<br><br>
+
+<a id="tensor_pca"></a>
+<b>Algorithm: </b> Tensor Principal Component Analysis and Planted Inference <br>
+<b>Speedup:</b> Polynomial (up to quartic)<br>
+<b>Description:</b> Tensor principal component analysis asks us to recover a planted direction from a noisy tensor \(T = \lambda v_{\mathrm{sig}}^{\otimes p} + G\), where <i>G</i> is symmetrized Gaussian noise and \(v_{\mathrm{sig}}\) is an <i>N</i>-dimensional vector of magnitude \(\sqrt{N}\). At suitable signal strengths, a quantum algorithm achieves a quartic speedup over classical spectral algorithms while using polynomial space [<a href="#H19">424</a>]. A general framework uses the Kikuchi method: lifting the data to increasingly large matrices permits detection of weaker signals at greater computational cost. Quantum algorithms encode these matrices as Hamiltonians and combine Hamiltonian simulation, phase estimation, and amplitude amplification. Preparing a guiding state with enhanced overlap on the informative eigenspace is central to obtaining the quartic speedup. This framework also gives nearly quartic speedups for noisy planted <i>k</i>XOR, a problem of detecting hidden structure in noisy parity constraints [<a href="#SOK24">454</a>]. Schmidhuber and Zlokapa extend the method to certain hypergraph stochastic-block models, distinguishing hypergraphs with planted communities from unstructured random hypergraphs [<a href="#SZ25">589</a>]. For their even-order models with \(p\geq4\) and a fixed number of communities, suitable parameter regimes give a nearly quartic speedup over the classical Kikuchi algorithm, with superpolynomial space savings when the hierarchy level grows. The result concerns detection; a corresponding quantum speedup for recovering the community labels remains open. Lower bounds for low-coordinate-degree functions match the classical detection threshold up to logarithmic factors; they do not prove optimality against all classical algorithms. Further work supplies explicit circuit constructions and resource estimates, improves guiding-state preparation, extends recovery to sparse tensor PCA and tensor completion, and extends detection to asymmetric tensors [<a href="#Fontana25">590</a>]. These comparisons depend on the best known classical algorithms. Sharper Kikuchi-matrix bounds improve the signal-strength versus runtime tradeoff for tensor PCA [<a href="#KX26">591</a>]. A separate classical advance reduces the planted <i>k</i>XOR speedup to approximately quadratic for sufficiently large constant even <i>k</i>, while leaving a nearly quartic advantage for small orders such as \(k=4\) and retaining a quantum space advantage [<a href="#GHOS26">592</a>]. More recent proposals for further quantum acceleration of tensor PCA remain conditional on unproved spectral-density assumptions in light of the improved classical bounds [<a href="#H26Tensor">593</a>].
 <br><br>
 
 <hr>
@@ -2373,7 +2412,7 @@ Kirsten Eisentr&auml;ger, Sean Hallgren, Alexei Kitaev, and Fang Song
 
 <dt id="LMR13">214</dt>
 <dd>
-Seth Lloyd, Masoud Mohseni, and Patrick Robentrost
+Seth Lloyd, Masoud Mohseni, and Patrick Rebentrost
 <br>Quantum algorithms for supervised and unsupervised machine learning
 <br><em><a href="http://arxiv.org/abs/1307.0411">arXiv:1307.0411</a></em>
 <br><br></dd>
@@ -2548,14 +2587,6 @@ James D. Whitfield
 <br>Spin-free quantum computational simulations and symmetry adapted states
 <br><em>Journal of Chemical Physics, 139(2):021105, 2013.</em>
 <br>[<a href="http://arxiv.org/abs/1306.1147">arXiv:1306.1147</a>]
-<br><br></dd>
-
-<dt id="CSS14">236</dt>
-<dd>
-Andrew W. Cross, Graeme Smith, and John A. Smolin
-<br>Quantum learning robust against noise
-<br><em><a href="https://doi.org/10.1103/PhysRevA.92.012327">Physical Review A</a></em> 92(1), 012327, 2015.
-<br>[ <a href="http://arxiv.org/abs/1407.5088">arXiv:1407.5088</a> ]
 <br><br></dd>
 
 <dt id="HR11">237</dt>
@@ -3038,12 +3069,6 @@ Salvatore Mandrà, Gian Giacomo Guerreschi, and Alán Aspuru-Guzik
 <br>[ <a href="http://arxiv.org/abs/1512.00859">arXiv:1512.00859</a> ]
 <br><br></dd>
 
-<dt id="Ad15">299</dt>
-<dd>J. Adcock, E. Allen, M. Day, S. Frick, J. Hinchliff, M. Johnson, S. Morley-Short, S. Pallister, A. Price, and S. Stanisic
-<br>Advances in quantum machine learning
-<br><em><a href="http://arxiv.org/abs/1512.02900">arXiv:1512.02900</a></em>, 2015. 
-<br><br></dd>
-
 <dt id="LZ16">300</dt>
 <dd>Cedric Yen-Yu Lin and Yechao Zhu
 <br>Performance of QAOA on typical instances of constraint satisfaction problems with bounded degree
@@ -3117,7 +3142,7 @@ Edward Farhi, Shelby Kimmel, and Kristan Temme
 <dt id="KP16">309</dt>
 <dd>Iordanis Kerenidis and Anupam Prakash
 <br>Quantum recommendation systems
-<br><em>Innovations in Theoretical Computer Science (ITCS 2017)</em>, LIPIcs, vol. <a href="http://drops.dagstuhl.de/opus/portals/lipics/index.php?semnr=16054">67</a>, pg. <a href="http://drops.dagstuhl.de/opus/volltexte/2017/8154/pdf/LIPIcs-ITCS-2017-49.pdf">1868-8969</a>.
+<br>In <em><a href="https://doi.org/10.4230/LIPIcs.ITCS.2017.49">Proceedings of the 8th Innovations in Theoretical Computer Science Conference (ITCS 2017)</a></em>, LIPIcs 67, 49:1-49:21, 2017.
 <br>[<a href="http://arxiv.org/abs/1603.08675">arXiv:1603.08675</a>] 
 <br><br></dd>
 
@@ -3278,33 +3303,12 @@ Algorithms (SODA '16)</em>, pg. 893-902, 2016.
   <br><br>
 </dd>
 
-<dt id="QMLbook">331</dt>
-<dd>Peter Wittek
-<br>Quantum Machine Learning: what quantum computing means to data mining
-<br>Academic Press, 2014.
-<br><br></dd>
-
-<dt id="SSP14">332</dt>
-<dd>
-Maria Schuld, Ilya Sinayskiy, and Francesco Petruccione
-<br>An introduction to quantum machine learning
-<br><em><a href="https://doi.org/10.1080/00107514.2014.964942">Contemporary Physics</a></em> 56(2), 172-185, 2015.
-<br>[ <a href="https://arxiv.org/abs/1409.3097">arXiv:1409.3097</a> ]
-<br><br></dd>
-
 <dt id="BWPRWL16">333</dt>
 <dd>
 Jacob Biamonte, Peter Wittek, Nicola Pancotti, Patrick Rebentrost, Nathan Wiebe, and Seth Lloyd
 <br>Quantum Machine Learning
 <br><em><a href="https://doi.org/10.1038/nature23474">Nature</a></em> 549, 195-202, 2017.
 <br>[ <a href="https://arxiv.org/abs/1611.09347">arXiv:1611.09347</a> ]
-<br><br></dd>
-
-<dt id="ABG06">334</dt>
-<dd>Esma A&iuml;meur, Gilles Brassard, and S&eacute;bastien Gambs
-<br>Machine learning in a quantum world
-<br>In <em>Advances in Artificial Intelligence: 19th Conference of the Canadian Society for Computational Studies of Intelligence</em>
-pg. 431-442, Springer, 2006.
 <br><br></dd>
 
 <dt id="DTB16">335</dt>
@@ -3319,13 +3323,6 @@ pg. 431-442, Springer, 2006.
 <br>Quantum algorithms for nearest-neighbor methods for supervised and unsupervised learning
 <br><em>Quantum Information and Computation</em> 15(3/4): 0318-0358, 2015.
 <br>[<a href="https://arxiv.org/abs/1401.2142">arXiv:1401.2142</a>]
-<br><br></dd>
-
-<dt id="YBLL14">337</dt>
-<dd>Seokwon Yoo, Jeongho Bang, Changhyoup Lee, and Junhyoug Lee
-<br>A quantum speedup in machine learning: finding a N-bit Boolean function for a classification
-<br><em>New Journal of Physics</em> 6(10):103014, 2014.
-<br>[<a href="https://arxiv.org/abs/1303.6055">arXiv:1303.6055</a>]
 <br><br></dd>
 
 <dt id="SSP16">338</dt>
@@ -3364,35 +3361,6 @@ Zhikuan Zhao, Jack K. Fitzsimons, and Joseph F. Fitzsimons
 <br>[<a href="https://arxiv.org/abs/1401.4997">arXiv:1401.4997</a>]
 <br><br></dd>
 
-<dt id="DCLT08">343</dt>
-<dd>Daoyi Dong, Chunlin Chen, Hanxiong Li, and Tzyh-Jong Tarn
-<br>Quantum reinforcement learning
-<br><em>IEEE Transactions on Systems, Man, and Cybernetics- Part B (Cybernetics)</em>38(5):1207, 2008.
-<br>[<a href="https://ieeexplore.ieee.org/abstract/document/4579244">IEEE Xplore</a>]
-<br><br></dd>
-
-<dt id="CLGOR16">344</dt>
-<dd>
-Daniel Crawford, Anna Levit, Navid Ghadermarzy, Jaspreet S. Oberoi, and Pooya Ronagh
-<br>Reinforcement Learning Using Quantum Boltzmann Machines
-<br><em><a href="https://doi.org/10.26421/QIC18.1-2-3">Quantum Information and Computation</a></em> 18(1-2), 51-74, 2018.
-<br>[ <a href="https://arxiv.org/abs/1612.05695">arXiv:1612.05695</a> ]
-<br><br></dd>
-
-<dt id="AH15">345</dt>
-<dd>Steven H. Adachi and Maxwell P. Henderson
-<br>Application of Quantum Annealing to Training of Deep Neural Networks
-<br><em><a href="https://arxiv.org/abs/1510.06356">arXiv:1510.06356</a></em>, 2015.
-<br><br></dd>
-
-<dt id="BRRP16">346</dt>
-<dd>
-Marcello Benedetti, John Realpe-Gómez, Rupak Biswas, and Alejandro Perdomo-Ortiz
-<br>Quantum-Assisted Learning of Hardware-Embedded Probabilistic Graphical Models
-<br><em><a href="https://doi.org/10.1103/PhysRevX.7.041052">Physical Review X</a></em> 7, 041052, 2017.
-<br>[ <a href="https://arxiv.org/abs/1609.02542">arXiv:1609.02542</a> ]
-<br><br></dd>
-
 <dt id="AARBM16">348</dt>
 <dd>
 Mohammad H. Amin, Evgeny Andriyash, Jason Rolfe, Bohdan Kulchytskyy, and Roger Melko
@@ -3408,13 +3376,6 @@ Mohammad H. Amin, Evgeny Andriyash, Jason Rolfe, Bohdan Kulchytskyy, and Roger M
 <br>[<a href="https://arxiv.org/abs/1611.08104">arXiv:1611.08104</a>]
 <br><br></dd>
 
-<dt id="BJ99">350</dt>
-<dd>N. H. Bshouty and J. C. Jackson
-<br>Learning DNF over the uniform distribution using a quantum example oracle
-<br><em>SIAM Journal on Computing</em>28(3):1136-1153, 1999.
-<br>[<a href="https://dl.acm.org/doi/abs/10.1145/225298.225312">doi:10.1145/225298.225312</a>]
-<br><br></dd>
-
 <dt id="AW17">351</dt>
 <dd>
 Srinivasan Arunachalam and Ronald de Wolf
@@ -3426,7 +3387,7 @@ Srinivasan Arunachalam and Ronald de Wolf
 <dt id="SG04">352</dt>
 <dd>Rocco A. Servedio and Steven J. Gortler
 <br>Equivalences and separations between quantum and classical learnability
-<br><em>SIAM Journal on Computing</em>, 33(5):1067-1092, 2017.
+<br><em>SIAM Journal on Computing</em>, 33(5):1067-1092, 2004.
 <br>[<a href="https://epubs.siam.org/doi/abs/10.1137/S0097539704412910">doi:10.1137/S0097539704412910</a>]
 <br><br></dd>
 
@@ -3436,35 +3397,6 @@ Srinivasan Arunachalam and Ronald de Wolf
 <br>Optimal Quantum Sample Complexity of Learning Algorithms
 <br><em><a href="https://www.jmlr.org/papers/v19/18-195.html">Journal of Machine Learning Research</a></em> 19(71), 1-36, 2018.
 <br>[ <a href="https://arxiv.org/abs/1607.00932">arXiv:1607.00932</a> ]
-<br><br></dd>
-
-<dt id="MSW16">354</dt>
-<dd>
-Alex Monràs, Gael Sentís, and Peter Wittek
-<br>Inductive Supervised Quantum Learning
-<br><em><a href="https://doi.org/10.1103/physrevlett.118.190503">Physical Review Letters</a></em> 118(19), 190503, 2017.
-<br>[ <a href="https://arxiv.org/abs/1605.07541">arXiv:1605.07541</a> ]
-<br><br></dd>
-
-<dt id="BCDFP10">355</dt>
-<dd>A. Bisio, G. Chiribella, G. M. D'Ariano, S. Facchini, and P. Perinotti
-<br>Optimal quantum learning of a unitary transformation
-<br><em>Physical Review A</em> 81:032324, 2010.
-<br>[<a href="https://arxiv.org/abs/0903.0543">arXiv:0903.0543</a>]
-<br><br></dd>
-
-<dt id="SCJ01">356</dt>
-<dd>M. Sasaki, A. Carlini, and R. Jozsa
-<br>Quantum template matching
-<br><em>Physical Review A</em> 64:022317, 2001.
-<br>[<a href="https://arxiv.org/abs/quant-ph/0102020">arXiv:quant-ph/0102020</a>]
-<br><br></dd>
-
-<dt id="SC02">357</dt>
-<dd>Masahide Sasaki and Alberto Carlini
-<br>Quantum learning and universal quantum matching machine
-<br><em>Physical Review A</em> 66:022303, 2002.
-<br>[<a href="https://arxiv.org/abs/quant-ph/0202173">arXiv:quant-ph/0202173</a>]
 <br><br></dd>
 
 <dt id="ABG07">358</dt>
@@ -3923,9 +3855,9 @@ Joran van Apeldoorn, András Gilyén, Sander Gribling, and Ronald de Wolf
 <br><br></dd>
 
 <dt id="CGL20">421</dt>
-<dd>Nai-Hui Chia, Andr&aacute;as Gily&eacute;n, Tongyang Li, Han-Hsuan Lin, Ewin Tang, and Chunhao Wang
+<dd>Nai-Hui Chia, Andr&aacute;s Gily&eacute;n, Tongyang Li, Han-Hsuan Lin, Ewin Tang, and Chunhao Wang
 <br>Sampling-based sublinear low-rank matrix arithmetic framework for dequantizing quantum machine learning
-<br><em>Proceedings of STOC 2020</em>, pg. 387-400
+<br><em><a href="https://doi.org/10.1145/3549524">Journal of the ACM</a></em> 69(5), 33:1-33:72, 2022.
 <br>[<a href="https://arxiv.org/abs/1910.06151">arXiv:1910.06151</a>]
 <br><br></dd>
 
@@ -4196,13 +4128,6 @@ Yuxin Zhang and Changpeng Shao
 <br>[<a href="https://arxiv.org/abs/2204.02063">arXiv:2204.02063</a>]
 <br><br></dd>
 
-<dt id="SLE23">456</dt>
-<dd>
-  Xujie Song, Tong Liu, Shengbo Eben Li, Jingliang Duan, Wenxuan Wang, and Keqiang Li
-<br>Training multi-layer neural networks on Ising machine
-<br><em><a href="https://arxiv.org/abs/2311.03408">arXiv:2311.03408</a></em>.
-<br><br></dd>
-
 <dt id="CKB23">457</dt>
 <dd>
   Chi-Fang Chen, Michael J. Kastoryano, Fernando G.S.L. Brand&atilde;o, Andr&aacute;s Gily&eacute;n
@@ -4467,7 +4392,7 @@ Sam McArdle, András Gilyén, and Mario Berta
 <dd>
   Dominic W. Berry, Yuan Su, Casper Gyurik, Robbie King, Joao Basso, Alexander Del Toro Barba, Abhishek Rajput, Nathan Wiebe, Vedran Dunjko, and Ryan Babbush
 <br>Analyzing prospects for quantum advantage in topological data analysis
-<br><em>PRX Quantum</em>, 5:010319, 2022.
+<br><em><a href="https://doi.org/10.1103/PRXQuantum.5.010319">PRX Quantum</a></em> 5, 010319, 2024.
 <br>[<a href="https://arxiv.org/abs/2209.13581">arXiv:2209.13581</a>]
 <br><br></dd>
 
@@ -5574,6 +5499,491 @@ André Chailloux and Paul Hermouet
   <br><br>
 </dd>
 
+<dt id="JKLP18">622</dt>
+<dd>
+  Stephen P. Jordan, Hari Krovi, Keith S. M. Lee, and John Preskill
+  <br>BQP-completeness of scattering in scalar quantum field theory
+  <br><em><a href="https://doi.org/10.22331/q-2018-01-08-44">Quantum</a></em> 2, 44, 2018.
+  <br>[<a href="https://arxiv.org/abs/1703.00454">arXiv:1703.00454</a>]
+  <br><br>
+</dd>
+
+<dt id="KS19digitization">623</dt>
+<dd>
+  Natalie Klco and Martin J. Savage
+  <br>Digitization of scalar fields for quantum computing
+  <br><em><a href="https://doi.org/10.1103/PhysRevA.99.052335">Physical Review A</a></em> 99, 052335, 2019.
+  <br>[<a href="https://arxiv.org/abs/1808.10378">arXiv:1808.10378</a>]
+  <br><br>
+</dd>
+
+<dt id="BSBBS22vacuum">624</dt>
+<dd>
+  Mohsen Bagherimehrab, Yuval R. Sanders, Dominic W. Berry, Gavin K. Brennen, and Barry C. Sanders
+  <br>Nearly optimal quantum algorithm for generating the ground state of a free quantum field theory
+  <br><em><a href="https://doi.org/10.1103/PRXQuantum.3.020364">PRX Quantum</a></em> 3, 020364, 2022.
+  <br>[<a href="https://arxiv.org/abs/2110.05708">arXiv:2110.05708</a>]
+  <br><br>
+</dd>
+
+<dt id="FZIP26">625</dt>
+<dd>
+  Roland C. Farrell, Nikita A. Zemlevskiy, Marc Illa, and John Preskill
+  <br>Digital quantum simulations of scattering in quantum field theories using W states
+  <br><em><a href="https://doi.org/10.1038/s41567-026-03436-8">Nature Physics</a></em> 2026.
+  <br>[<a href="https://arxiv.org/abs/2505.03111">arXiv:2505.03111</a>]
+  <br><br>
+</dd>
+
+<dt id="KKGBL22">626</dt>
+<dd>
+  Michael Kreshchuk, William M. Kirby, Gary Goldstein, Hugo Beauchemin, and Peter J. Love
+  <br>Quantum Simulation of Quantum Field Theory in the Light-Front Formulation
+  <br><em><a href="https://doi.org/10.1103/PhysRevA.105.032418">Physical Review A</a></em> 105, 032418, 2022.
+  <br>[<a href="https://arxiv.org/abs/2002.04016">arXiv:2002.04016</a>]
+  <br><br>
+</dd>
+
+<dt id="BMTV21">627</dt>
+<dd>
+  Jo&atilde;o Barata, Niklas Mueller, Andrey Tarasov, and Raju Venugopalan
+  <br>Single-particle digitization strategy for quantum computation of a \(\phi^4\) scalar field theory
+  <br><em><a href="https://doi.org/10.1103/PhysRevA.103.042410">Physical Review A</a></em> 103, 042410, 2021.
+  <br>[<a href="https://arxiv.org/abs/2012.00020">arXiv:2012.00020</a>]
+  <br><br>
+</dd>
+
+<dt id="KHKL21">628</dt>
+<dd>
+  William M. Kirby, Sultana Hadi, Michael Kreshchuk, and Peter J. Love
+  <br>Quantum Simulation of Second-Quantized Hamiltonians in Compact Encoding
+  <br><em><a href="https://doi.org/10.1103/PhysRevA.104.042607">Physical Review A</a></em> 104, 042607, 2021.
+  <br>[<a href="https://arxiv.org/abs/2105.10941">arXiv:2105.10941</a>]
+  <br><br>
+</dd>
+
+<dt id="MPSW15">629</dt>
+<dd>
+  Kevin Marshall, Raphael Pooser, George Siopsis, and Christian Weedbrook
+  <br>Quantum simulation of quantum field theory using continuous variables
+  <br><em><a href="https://doi.org/10.1103/PhysRevA.92.063825">Physical Review A</a></em> 92, 063825, 2015.
+  <br>[<a href="https://arxiv.org/abs/1503.08121">arXiv:1503.08121</a>]
+  <br><br>
+</dd>
+
+<dt id="BGHHL21">630</dt>
+<dd>
+  Alexander J. Buser, Hrant Gharibyan, Masanori Hanada, Masazumi Honda, and Junyu Liu
+  <br>Quantum simulation of gauge theory via orbifold lattice
+  <br><em><a href="https://doi.org/10.1007/JHEP09(2021)034">Journal of High Energy Physics</a></em> 09, 034, 2021.
+  <br>[<a href="https://arxiv.org/abs/2011.06576">arXiv:2011.06576</a>]
+  <br><br>
+</dd>
+
+<dt id="HHMNRS26">631</dt>
+<dd>
+  Jad C. Halimeh, Masanori Hanada, Shunji Matsuura, Franco Nori, Enrico Rinaldi, and Andreas Sch&auml;fer
+  <br>A universal framework for the quantum simulation of Yang-Mills theory
+  <br><em><a href="https://doi.org/10.1038/s42005-025-02421-6">Communications Physics</a></em> 9, 67, 2026.
+  <br>[<a href="https://arxiv.org/abs/2411.13161">arXiv:2411.13161</a>]
+  <br><br>
+</dd>
+
+<dt id="LX20">632</dt>
+<dd>
+  Junyu Liu and Yuan Xin
+  <br>Quantum simulation of quantum field theories as quantum chemistry
+  <br><em><a href="https://doi.org/10.1007/JHEP12(2020)011">Journal of High Energy Physics</a></em> 12, 011, 2020.
+  <br>[<a href="https://arxiv.org/abs/2004.13234">arXiv:2004.13234</a>]
+  <br><br>
+</dd>
+
+<dt id="LLY19">633</dt>
+<dd>
+  Henry Lamm, Scott Lawrence, and Yukari Yamauchi
+  <br>General Methods for Digital Quantum Simulation of Gauge Theories
+  <br><em><a href="https://doi.org/10.1103/PhysRevD.100.034518">Physical Review D</a></em> 100, 034518, 2019.
+  <br>[<a href="https://arxiv.org/abs/1903.08807">arXiv:1903.08807</a>]
+  <br><br>
+</dd>
+
+<dt id="RS20LSH">634</dt>
+<dd>
+  Indrakshi Raychowdhury and Jesse R. Stryker
+  <br>Solving Gauss's law on digital quantum computers with loop-string-hadron digitization
+  <br><em><a href="https://doi.org/10.1103/PhysRevResearch.2.033039">Physical Review Research</a></em> 2, 033039, 2020.
+  <br>[<a href="https://arxiv.org/abs/1812.07554">arXiv:1812.07554</a>]
+  <br><br>
+</dd>
+
+<dt id="DSS23">635</dt>
+<dd>
+  Zohreh Davoudi, Alexander F. Shaw, and Jesse R. Stryker
+  <br>General quantum algorithms for Hamiltonian simulation with applications to a non-Abelian lattice gauge theory
+  <br><em><a href="https://doi.org/10.22331/q-2023-12-20-1213">Quantum</a></em> 7, 1213, 2023.
+  <br>[<a href="https://arxiv.org/abs/2212.14030">arXiv:2212.14030</a>]
+  <br><br>
+</dd>
+
+<dt id="RKP24">636</dt>
+<dd>
+  Mason L. Rhodes, Michael Kreshchuk, and Shivesh Pathak
+  <br>Exponential improvements in the simulation of lattice gauge theories using near-optimal techniques
+  <br><em><a href="https://doi.org/10.1103/PRXQuantum.5.040347">PRX Quantum</a></em> 5, 040347, 2024.
+  <br>[<a href="https://arxiv.org/abs/2405.10416">arXiv:2405.10416</a>]
+  <br><br>
+</dd>
+
+<dt id="LS26phi4">637</dt>
+<dd>
+  Marius Lemm and Oliver Siebert
+  <br>On the Lattice \(\phi^4\) Model: Lieb-Robinson Bounds and Digital Quantum Simulation
+  <br>2026.
+  <br>[<a href="https://arxiv.org/abs/2611.41799">arXiv:2611.41799</a>]
+  <br><br>
+</dd>
+
+<dt id="SLSW20">638</dt>
+<dd>
+  Alexander F. Shaw, Pavel Lougovski, Jesse R. Stryker, and Nathan Wiebe
+  <br>Quantum Algorithms for Simulating the Lattice Schwinger Model
+  <br><em><a href="https://doi.org/10.22331/q-2020-08-10-306">Quantum</a></em> 4, 306, 2020.
+  <br>[<a href="https://arxiv.org/abs/2002.11146">arXiv:2002.11146</a>]
+  <br><br>
+</dd>
+
+<dt id="ABHLLW19">639</dt>
+<dd>
+  Andrei Alexandru, Paulo F. Bedaque, Siddhartha Harmalkar, Henry Lamm, Scott Lawrence, and Neill C. Warrington (NuQS Collaboration)
+  <br>Gluon field digitization for quantum computers
+  <br><em><a href="https://doi.org/10.1103/PhysRevD.100.114501">Physical Review D</a></em> 100, 114501, 2019.
+  <br>[<a href="https://arxiv.org/abs/1906.11213">arXiv:1906.11213</a>]
+  <br><br>
+</dd>
+
+<dt id="ZFRC17">640</dt>
+<dd>
+  Erez Zohar, Alessandro Farace, Benni Reznik, and J. Ignacio Cirac
+  <br>Digital lattice gauge theories
+  <br><em><a href="https://doi.org/10.1103/PhysRevA.95.023604">Physical Review A</a></em> 95, 023604, 2017.
+  <br>[<a href="https://arxiv.org/abs/1607.08121">arXiv:1607.08121</a>]
+  <br><br>
+</dd>
+
+<dt id="RS20dynamics">641</dt>
+<dd>
+  Indrakshi Raychowdhury and Jesse R. Stryker
+  <br>Loop, string, and hadron dynamics in SU(2) Hamiltonian lattice gauge theories
+  <br><em><a href="https://doi.org/10.1103/PhysRevD.101.114502">Physical Review D</a></em> 101, 114502, 2020.
+  <br>[<a href="https://arxiv.org/abs/1912.06133">arXiv:1912.06133</a>]
+  <br><br>
+</dd>
+
+<dt id="Wang17regression">642</dt>
+<dd>
+Guoming Wang
+  <br>Quantum algorithm for linear regression
+  <br><em><a href="https://doi.org/10.1103/PhysRevA.96.012335">Physical Review A</a></em> 96, 012335, 2017.
+  <br>[<a href="https://arxiv.org/abs/1402.0660">arXiv:1402.0660</a>]
+  <br><br>
+</dd>
+
+<dt id="LJ26regression">643</dt>
+<dd>
+Chenghua Liu and Zhengfeng Ji
+  <br>Accelerating Regression Tasks with Quantum Algorithms
+  <br>In <em><a href="https://proceedings.mlr.press/v306/liu26bi.html">Proceedings of the 43rd International Conference on Machine Learning (ICML 2026)</a></em>, PMLR 306, pp. 76794-76813, 2026.
+  <br>[<a href="https://arxiv.org/abs/2509.24757">arXiv:2509.24757</a>]
+  <br><br>
+</dd>
+
+<dt id="GST22regression">644</dt>
+<dd>
+Andr&aacute;s Gily&eacute;n, Zhao Song, and Ewin Tang
+  <br>An improved quantum-inspired algorithm for linear regression
+  <br><em><a href="https://doi.org/10.22331/q-2022-06-30-754">Quantum</a></em> 6, 754, 2022.
+  <br>[<a href="https://arxiv.org/abs/2009.07268">arXiv:2009.07268</a>]
+  <br><br>
+</dd>
+
+<dt id="KLLP19qmeans">645</dt>
+<dd>
+Iordanis Kerenidis, Jonas Landman, Alessandro Luongo, and Anupam Prakash
+  <br>q-means: A quantum algorithm for unsupervised machine learning
+  <br>In <em><a href="https://proceedings.neurips.cc/paper/2019/hash/16026d60ff9b54410b3435b403afd226-Abstract.html">Advances in Neural Information Processing Systems 32 (NeurIPS 2019)</a></em>, pp. 4136-4146, 2019.
+  <br>[<a href="https://arxiv.org/abs/1812.03584">arXiv:1812.03584</a>]
+  <br><br>
+</dd>
+
+<dt id="CDLT25qmeans">646</dt>
+<dd>
+Arjan Cornelissen, Jo&atilde;o F. Doriguello, Alessandro Luongo, and Ewin Tang
+  <br>Do you know what q-means?
+  <br>2023, revised 2025.
+  <br>[<a href="https://arxiv.org/abs/2308.09701">arXiv:2308.09701</a>]
+  <br><br>
+</dd>
+
+<dt id="XCLJ23coresets">647</dt>
+<dd>
+Yecheng Xue, Xiaoyu Chen, Tongyang Li, and Shaofeng H.-C. Jiang
+  <br>Near-Optimal Quantum Coreset Construction Algorithms for Clustering
+  <br>In <em><a href="https://proceedings.mlr.press/v202/xue23a.html">Proceedings of the 40th International Conference on Machine Learning (ICML 2023)</a></em>, PMLR 202, pp. 38881-38912, 2023.
+  <br>[<a href="https://arxiv.org/abs/2306.02826">arXiv:2306.02826</a>]
+  <br><br>
+</dd>
+
+<dt id="LeGall25robust">648</dt>
+<dd>
+Fran&ccedil;ois Le Gall
+  <br>Robust Dequantization of the Quantum Singular Value Transformation and Quantum Machine Learning Algorithms
+  <br><em><a href="https://doi.org/10.1007/s00037-024-00262-3">Computational Complexity</a></em> 34, Article 2, 2025.
+  <br>[<a href="https://arxiv.org/abs/2304.04932">arXiv:2304.04932</a>]
+  <br><br>
+</dd>
+
+<dt id="CHKO26quartic">649</dt>
+<dd>
+Shouvanik Chakrabarti, Dylan Herman, Junhyung Lyle Kim, and Guneykan Ozgul
+  <br>The Quartic Gap Between Quantum and Dequantized Algorithms for Linear Algebra Is Tight
+  <br>2026.
+  <br>[<a href="https://arxiv.org/abs/2610.42069">arXiv:2610.42069</a>]
+  <br><br>
+</dd>
+
+<dt id="SK19features">650</dt>
+<dd>
+Maria Schuld and Nathan Killoran
+<br>Quantum machine learning in feature Hilbert spaces
+<br><em><a href="https://doi.org/10.1103/PhysRevLett.122.040504">Physical Review Letters</a></em> 122, 040504, 2019.
+<br>[<a href="https://arxiv.org/abs/1803.07128">arXiv:1803.07128</a>]
+<br><br>
+</dd>
+
+<dt id="HBBBNM21">651</dt>
+<dd>
+Hsin-Yuan Huang, Michael Broughton, Masoud Mohseni, Ryan Babbush, Sergio Boixo, Hartmut Neven, and Jarrod R. McClean
+<br>Power of data in quantum machine learning
+<br><em><a href="https://doi.org/10.1038/s41467-021-22539-9">Nature Communications</a></em> 12, 2631, 2021.
+<br>[<a href="https://arxiv.org/abs/2011.01938">arXiv:2011.01938</a>]
+<br><br>
+</dd>
+
+<dt id="JGMMD24">652</dt>
+<dd>
+Sofiene Jerbi, Casper Gyurik, Simon C. Marshall, Riccardo Molteni, and Vedran Dunjko
+<br>Shadows of quantum machine learning
+<br><em><a href="https://doi.org/10.1038/s41467-024-49877-8">Nature Communications</a></em> 15, 5676, 2024.
+<br>[<a href="https://arxiv.org/abs/2306.00061">arXiv:2306.00061</a>]
+<br><br>
+</dd>
+
+<dt id="TWCH24">653</dt>
+<dd>
+Supanut Thanasilp, Samson Wang, M. Cerezo, and Zoë Holmes
+<br>Exponential concentration in quantum kernel methods
+<br><em><a href="https://doi.org/10.1038/s41467-024-49287-w">Nature Communications</a></em> 15, 5200, 2024.
+<br>[<a href="https://arxiv.org/abs/2208.11060">arXiv:2208.11060</a>]
+<br><br>
+</dd>
+
+<dt id="ABCHHSU25">654</dt>
+<dd>
+Ismail Yunus Akhalwaya, Ahmed Bhayat, Adam Connolly, Steven Herbert, Lior Horesh, Julien Sorci, and Shashanka Ubaru
+<br>Comparing quantum and classical Monte Carlo algorithms for estimating Betti numbers of clique complexes
+<br><em><a href="https://doi.org/10.22331/q-2025-10-31-1901">Quantum</a></em> 9, 1901, 2025.
+<br>[<a href="https://arxiv.org/abs/2408.16934">arXiv:2408.16934</a>]
+<br><br>
+</dd>
+
+<dt id="HCH26">655</dt>
+<dd>
+Ryu Hayakawa, Kuo-Chin Chen, and Min-Hsiu Hsieh
+<br>Quantum Walks on Simplicial Complexes and Harmonic Homology: Application to Topological Data Analysis with Superpolynomial Speedups
+<br><em><a href="https://doi.org/10.22331/q-2026-06-15-2138">Quantum</a></em> 10, 2138, 2026.
+<br>[<a href="https://arxiv.org/abs/2404.15407">arXiv:2404.15407</a>]
+<br><br>
+</dd>
+
+<dt id="GSKDH26">656</dt>
+<dd>
+Casper Gyurik, Alexander Schmidhuber, Robbie King, Vedran Dunjko, and Ryu Hayakawa
+<br>Provable quantum speedups for computing persistence in topological data analysis
+<br><em><a href="https://doi.org/10.1103/gvys-hl8h">PRX Quantum</a></em> 7, 020361, 2026.
+<br>[<a href="https://arxiv.org/abs/2410.21258">arXiv:2410.21258</a>]
+<br><br>
+</dd>
+
+<dt id="LYC14Bayes">657</dt>
+<dd>
+Guang Hao Low, Theodore J. Yoder, and Isaac L. Chuang
+<br>Quantum inference on Bayesian networks
+<br><em><a href="https://doi.org/10.1103/PhysRevA.89.062315">Physical Review A</a></em> 89, 062315, 2014.
+<br>[<a href="https://arxiv.org/abs/1402.7359">arXiv:1402.7359</a>]
+<br><br>
+</dd>
+
+<dt id="AHKZ20NN">658</dt>
+<dd>
+Jonathan Allcock, Chang-Yu Hsieh, Iordanis Kerenidis, and Shengyu Zhang
+<br>Quantum Algorithms for Feedforward Neural Networks
+<br><em><a href="https://doi.org/10.1145/3411466">ACM Transactions on Quantum Computing</a></em> 1(1), 6:1-6:24, 2020.
+<br>[<a href="https://arxiv.org/abs/1812.03089">arXiv:1812.03089</a>]
+<br><br>
+</dd>
+
+<dt id="KLP20CNN">659</dt>
+<dd>
+Iordanis Kerenidis, Jonas Landman, and Anupam Prakash
+<br>Quantum Algorithms for Deep Convolutional Neural Networks
+<br>In <em><a href="https://openreview.net/forum?id=Hygab1rKDS">Proceedings of the International Conference on Learning Representations (ICLR 2020)</a></em>, 2020.
+<br>[<a href="https://arxiv.org/abs/1911.01117">arXiv:1911.01117</a>]
+<br><br>
+</dd>
+
+<dt id="WSKKR21RL">660</dt>
+<dd>
+Daochen Wang, Aarthi Sundaram, Robin Kothari, Ashish Kapoor, and Martin Roetteler
+<br>Quantum algorithms for reinforcement learning with a generative model
+<br>In <em><a href="https://proceedings.mlr.press/v139/wang21w.html">Proceedings of the 38th International Conference on Machine Learning (ICML 2021)</a></em>, PMLR 139, pp. 10916-10926, 2021.
+<br>[<a href="https://arxiv.org/abs/2112.08451">arXiv:2112.08451</a>]
+<br><br>
+</dd>
+
+<dt id="JCOD23Policy">661</dt>
+<dd>
+Sofiene Jerbi, Arjan Cornelissen, Maris Ozols, and Vedran Dunjko
+<br>Quantum Policy Gradient Algorithms
+<br>In <em><a href="https://doi.org/10.4230/LIPIcs.TQC.2023.13">Proceedings of the 18th Conference on the Theory of Quantum Computation, Communication and Cryptography (TQC 2023)</a></em>, LIPIcs 266, 13:1-13:24, 2023.
+<br>[<a href="https://arxiv.org/abs/2212.09328">arXiv:2212.09328</a>]
+<br><br>
+</dd>
+
+<dt id="ZHXLW24RL">662</dt>
+<dd>
+Han Zhong, Jiachen Hu, Yecheng Xue, Tongyang Li, and Liwei Wang
+<br>Provably Efficient Exploration in Quantum Reinforcement Learning with Logarithmic Worst-Case Regret
+<br>In <em><a href="https://proceedings.mlr.press/v235/zhong24b.html">Proceedings of the 41st International Conference on Machine Learning (ICML 2024)</a></em>, PMLR 235, pp. 61681-61707, 2024.
+<br>[<a href="https://arxiv.org/abs/2302.10796">arXiv:2302.10796</a>]
+<br><br>
+</dd>
+
+<dt id="SSHE21distributions">666</dt>
+<dd>
+  Ryan Sweke, Jean-Pierre Seifert, Dominik Hangleiter, and Jens Eisert
+  <br>On the Quantum versus Classical Learnability of Discrete Distributions
+  <br><em><a href="https://doi.org/10.22331/q-2021-03-23-417">Quantum</a></em> 5, 417, 2021.
+  <br>[<a href="https://arxiv.org/abs/2007.14451">arXiv:2007.14451</a>]
+  <br><br>
+</dd>
+
+<dt id="PSES23density">667</dt>
+<dd>
+  Niklas Pirnay, Ryan Sweke, Jens Eisert, and Jean-Pierre Seifert
+  <br>Superpolynomial quantum-classical separation for density modeling
+  <br><em><a href="https://doi.org/10.1103/PhysRevA.107.042416">Physical Review A</a></em> 107, 042416, 2023.
+  <br>[<a href="https://arxiv.org/abs/2210.14936">arXiv:2210.14936</a>]
+  <br><br>
+</dd>
+
+<dt id="MGD26observables">668</dt>
+<dd>
+  Riccardo Molteni, Casper Gyurik, and Vedran Dunjko
+  <br>Exponential quantum advantages in learning quantum observables from classical data
+  <br><em><a href="https://doi.org/10.1038/s41534-025-01162-2">npj Quantum Information</a></em> 12, 19, 2026.
+  <br>[<a href="https://arxiv.org/abs/2405.02027">arXiv:2405.02027</a>]
+  <br><br>
+</dd>
+
+<dt id="GZD18generative">669</dt>
+<dd>
+  Xun Gao, Zhengyu Zhang, and Luming Duan
+  <br>A quantum machine learning algorithm based on generative models
+  <br><em><a href="https://doi.org/10.1126/sciadv.aat9004">Science Advances</a></em> 4(12), eaat9004, 2018.
+  <br>[<a href="https://arxiv.org/abs/1711.02038">arXiv:1711.02038</a>]
+  <br><br>
+</dd>
+
+<dt id="YIM26learning">670</dt>
+<dd>
+  Hayata Yamasaki, Natsuto Isogai, and Mio Murao
+  <br>Advantage of quantum machine learning from general computational advantages
+  <br><em><a href="https://doi.org/10.1038/s41534-026-01279-y">npj Quantum Information</a></em> 12, 125, 2026.
+  <br>[<a href="https://arxiv.org/abs/2312.03057">arXiv:2312.03057</a>]
+  <br><br>
+</dd>
+
+<dt id="BHSW25nested">671</dt>
+<dd>
+  Jose Blanchet, Yassine Hamoudi, Mario Szegedy, and Guanyang Wang
+  <br>Quantum speedup of non-linear Monte Carlo problems
+  <br><em><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/1b12cec51490d59484096f178c0f81be-Abstract-Conference.html">Advances in Neural Information Processing Systems (NeurIPS)</a></em> 38, pp. 21289-21313, 2025.
+  <br>[<a href="https://arxiv.org/abs/2502.05094">arXiv:2502.05094</a>]
+  <br><br>
+</dd>
+
+<dt id="SWB26nested">672</dt>
+<dd>
+  Yihang Sun, Guanyang Wang, and Jose Blanchet
+  <br>Optimal Quantum Speedups for Repeatedly Nested Expectation Estimation
+  <br><em><a href="https://proceedings.mlr.press/v306/sun26ap.html">Proceedings of the 43rd International Conference on Machine Learning (ICML 2026)</a></em> PMLR 306, pp. 117260-117275, 2026.
+  <br>[<a href="https://arxiv.org/abs/2602.08120">arXiv:2602.08120</a>]
+  <br><br>
+</dd>
+
+<dt id="SZ23stochastic">673</dt>
+<dd>
+  Aaron Sidford and Chenyi Zhang
+  <br>Quantum speedups for stochastic optimization
+  <br><em><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/6ed9931d6e1fb6a85efa1b2c014a47e1-Abstract-Conference.html">Advances in Neural Information Processing Systems (NeurIPS)</a></em> 36, pp. 35300-35330, 2023.
+  <br>[<a href="https://arxiv.org/abs/2308.01582">arXiv:2308.01582</a>]
+  <br><br>
+</dd>
+
+<dt id="MOSZ25isotropic">674</dt>
+<dd>
+  Annie Marsden, Liam O&#x27;Carroll, Aaron Sidford, and Chenyi Zhang
+  <br>Isotropic Noise in Stochastic and Quantum Convex Optimization
+  <br><em><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/a1c0bb652b64f99e26b5bcd60ed2c68f-Abstract-Conference.html">Advances in Neural Information Processing Systems (NeurIPS)</a></em> 38, pp. 123533-123574, 2025.
+  <br>[<a href="https://arxiv.org/abs/2510.20745">arXiv:2510.20745</a>]
+  <br><br>
+</dd>
+
+<dt id="HCT19features">675</dt>
+<dd>
+  Vojtěch Havlíček, Antonio D. Córcoles, Kristan Temme, Aram W. Harrow, Abhinav Kandala, Jerry M. Chow, and Jay M. Gambetta
+  <br>Supervised learning with quantum-enhanced feature spaces
+  <br><em><a href="https://doi.org/10.1038/s41586-019-0980-2">Nature</a></em> 567, 209-212, 2019.
+  <br>[<a href="https://arxiv.org/abs/1804.11326">arXiv:1804.11326</a>]
+  <br><br>
+</dd>
+
+<dt id="MNF18circuit">676</dt>
+<dd>
+  Kosuke Mitarai, Makoto Negoro, Masahiro Kitagawa, and Keisuke Fujii
+  <br>Quantum circuit learning
+  <br><em><a href="https://doi.org/10.1103/PhysRevA.98.032309">Physical Review A</a></em> 98, 032309, 2018.
+  <br>[<a href="https://arxiv.org/abs/1803.00745">arXiv:1803.00745</a>]
+  <br><br>
+</dd>
+
+<dt id="BT24dequantization">677</dt>
+<dd>
+  Ainesh Bakshi and Ewin Tang
+  <br>An Improved Classical Singular Value Transformation for Quantum Machine Learning
+  <br>In <em><a href="https://doi.org/10.1137/1.9781611977912.86">Proceedings of SODA 2024</a></em>, pp. 2398&ndash;2453, 2024.
+  <br>[<a href="https://arxiv.org/abs/2303.01492">arXiv:2303.01492</a>]
+  <br><br>
+</dd>
+
+<dt id="CGL20linear">678</dt>
+<dd>
+  Nai-Hui Chia, András Gilyén, Han-Hsuan Lin, Seth Lloyd, Ewin Tang, and Chunhao Wang
+  <br>Quantum-Inspired Algorithms for Solving Low-Rank Linear Equation Systems with Logarithmic Dependence on the Dimension
+  <br>In <em><a href="https://doi.org/10.4230/LIPIcs.ISAAC.2020.47">Proceedings of ISAAC 2020</a></em>, LIPIcs 181, pp. 47:1&ndash;47:17, 2020.
+  <br><br>
+</dd>
+
 </dl>
 </main>
 
@@ -5584,7 +5994,8 @@ André Chailloux and Paul Hermouet
 <a href="#algebraic">Algebraic &amp; Number Theoretic</a><br>
 <a href="#oracular">Oracular</a><br>
 <a href="#BQP">Approximation and Simulation</a><br>
-<a href="#ONML">Optimization, Numerics, &amp; Machine Learning</a><br>
+<a href="#ONML">Optimization &amp; Numerics</a><br>
+<a href="#ML">Machine Learning</a><br>
 <a href="#acknowledgments">Acknowledgments</a><br>
 <a href="#references">References</a><br><br>
 </div>
@@ -5592,7 +6003,7 @@ André Chailloux and Paul Hermouet
 <h2>About</h2>
 Author: Stephen P. Jordan, Google Quantum AI<br>
 Cite as: <a href="zoo.bib">bibtex</a><br>
-Last updated: December 2, 2026<br>
+Last updated: December 4, 2026<br>
 Date created: April 22, 2011<br><br>
 <div style="clear: both;"></div>
 <br>
