@@ -350,7 +350,7 @@ A function \(f:\{0,1\}^n \to \{0,1\}\) is a <i>k</i>-junta if it depends on at m
 <b id="hamiltonian_simulation">Algorithm:</b> Simulating Quantum Hamiltonian Dynamics <br>
 <b>Speedup:</b> Superpolynomial <br>
 <b>Implementation:</b> <a href="https://short.classiq.io/simulation">Classiq (Hamiltonian)</a>, <a href="https://short.classiq.io/thermal_state_preparation">Classiq (Thermal)</a>, <a href="https://pennylane.ai/codebook/hamiltonian-simulation">PennyLane</a>, <a href="https://qrisp.eu/general/tutorial/H2.html#ham-sim-fundamentals">Qrisp</a> <br>
-<b>Description:</b> The exponential complexity of classically simulating quantum systems led Feynman to first propose that quantum computers might outperform classical computers on certain tasks [<a href="#Feynman">40</a>]. It is now believed that for any physically realistic Hamiltonian <i>H</i> on <i>n</i> degrees of freedom, the corresponding time evolution operator \( e^{-i H t} \) can be implemented using poly(<i>n,t</i>) gates. Unless BPP=BQP, this problem is not solvable in general on a classical computer in polynomial time. Many techniques for quantum simulation have been developed in the abstract for general classes of Hamiltonians. Specifically, [<a href="#Zalka_sim">95</a>,<a href="#Wiesner_sim">92</a>,<a href="#BT97">372</a>,<a href="#Som15">278</a>] consider <i>n</i>-body first-quantized Hamiltonians consisting of a kinetic term \( \sum_{i=1}^n \nabla_i^2 \) plus a potential term \( V(\mathbf{x}_1,\ldots,\mathbf{x}_n) \). The works [<a href="#Aharonov_Tashma">5</a>,<a href="#Childs_thesis">25</a>,<a href="#Cleve_sim">12</a>,<a href="#BCS13">205</a>,<a href="#BCCKS14">211</a>,<a href="#BCK15">245</a>,<a href="#LC16">294</a>,<a href="#BN16">295</a>] consider general sparse Hamiltonians. The works [<a href="#Childs_Wiebe12">170</a>,<a href="#BCCKS14b">244</a>,<a href="#LC16b">382</a>] consider Hamiltonians expressible as a linear combination of efficiently implementable unitary operators. Some works, such as [<a href="#Som15b">293</a>,<a href="#LW18">470</a>,<a href="#YC22">496</a>], consider the problem of simulating Hamiltonians \(H = \sum_j H_j \), where each \(e^{i H_j t} \) is efficiently implementable, while remaining indifferent to the nature of the implementation. The works [<a href="#PQS11">468</a>,<a href="#KSB19">469</a>,<a href="#BCS20">467</a>,<a href="#MF23">466</a>] consider the problems that arise in simulating time-dependent Hamiltonians. The works [<a href="#HHK18">478</a>,<a href="#CS19">479</a>] show that geometrically local Hamiltonians on lattices of fixed dimension can be simulated more efficiently than general Hamiltonians. Specifically, they show that the quantum runtime in this case is essentially linear in the spacetime volume of the process being simulated. A related result on the efficiency implications of approximate locality in systems of interacting Bosons is given in [<a href="#KVS24">480</a>]. If the state being simulated is low energy then the operator norm of the Hamiltonian yields only a loose upper bound on Trotter error; tighter upper bounds in this case are given in [<a href="#SS21">481</a>,<a href="#GZL24">482</a>,<a href="#HZA24">483</a>]. Other works consider specific physical settings, such as chemical dynamics [<a href="#Kassal_sim">63</a>,<a href="#Lidar_sim">68</a>,<a href="#HWBT15">227</a>,<a href="#RWSWT16">310</a>,<a href="#SW17">375</a>], condensed matter physics [<a href="#Abrams_sim">1</a>,<a href="#Wu_sim">99</a>, <a href="#Ortiz">145</a>], relativistic quantum mechanics (the Dirac and Klein-Gordon equations) [<a href="#FML16">367</a>,<a href="#CJO17">369</a>,<a href="#Yepez11">370</a>,<a href="#Yepez13">371</a>], and open quantum systems [<a href="#CW16">376</a>, <a href="#KBGKE11">377</a>,<a href="#CL16">378</a>,<a href="#DPCSC15">379</a>,<a href="#ALL23">458</a>,<a href="#LLW24">499</a>,<a href="#WW24">501</a>,<a href="#PSW23">503</a>,<a href="#MSK22">504</a>,<a href="#PW23">505</a>,<a href="#PW23b">506</a>,<a href="#LW23">507</a>]. For quantum field theories, see <a href="#quantum_field_theory">Quantum Field Theory Simulation</a>. For algorithms estimating dynamical diagnostics, see <a href="#quantum_chaos">Quantum Chaos and Dynamical Correlations</a>.
+<b>Description:</b> The exponential complexity of classically simulating quantum systems led Feynman to first propose that quantum computers might outperform classical computers on certain tasks [<a href="#Feynman">40</a>]. It is now believed that for any physically realistic Hamiltonian <i>H</i> on <i>n</i> degrees of freedom, the corresponding time evolution operator \( e^{-i H t} \) can be implemented using poly(<i>n,t</i>) gates. Unless BPP=BQP, this problem is not solvable in general on a classical computer in polynomial time. Many techniques for quantum simulation have been developed in the abstract for general classes of Hamiltonians. Specifically, [<a href="#Zalka_sim">95</a>,<a href="#Wiesner_sim">92</a>,<a href="#BT97">372</a>,<a href="#Som15">278</a>] consider <i>n</i>-body first-quantized Hamiltonians consisting of a kinetic term \( \sum_{i=1}^n \nabla_i^2 \) plus a potential term \( V(\mathbf{x}_1,\ldots,\mathbf{x}_n) \). The works [<a href="#Aharonov_Tashma">5</a>,<a href="#Childs_thesis">25</a>,<a href="#Cleve_sim">12</a>,<a href="#BCS13">205</a>,<a href="#BCCKS14">211</a>,<a href="#BCK15">245</a>,<a href="#LC16">294</a>,<a href="#BN16">295</a>] consider general sparse Hamiltonians. The works [<a href="#Childs_Wiebe12">170</a>,<a href="#BCCKS14b">244</a>,<a href="#LC16b">382</a>] consider Hamiltonians expressible as a linear combination of efficiently implementable unitary operators. Some works, such as [<a href="#Som15b">293</a>,<a href="#LW18">470</a>,<a href="#YC22">496</a>], consider the problem of simulating Hamiltonians \(H = \sum_j H_j \), where each \(e^{i H_j t} \) is efficiently implementable, while remaining indifferent to the nature of the implementation. The works [<a href="#PQS11">468</a>,<a href="#KSB19">469</a>,<a href="#BCS20">467</a>,<a href="#MF23">466</a>] consider the problems that arise in simulating time-dependent Hamiltonians. The works [<a href="#HHK18">478</a>,<a href="#CS19">479</a>] show that geometrically local Hamiltonians on lattices of fixed dimension can be simulated more efficiently than general Hamiltonians. Specifically, they show that the quantum runtime in this case is essentially linear in the spacetime volume of the process being simulated. A related result on the efficiency implications of approximate locality in systems of interacting Bosons is given in [<a href="#KVS24">480</a>]. If the state being simulated is low energy then the operator norm of the Hamiltonian yields only a loose upper bound on Trotter error; tighter upper bounds in this case are given in [<a href="#SS21">481</a>,<a href="#GZL24">482</a>,<a href="#HZA24">483</a>]. Other works consider specific physical settings, such as chemical dynamics [<a href="#Kassal_sim">63</a>,<a href="#Lidar_sim">68</a>,<a href="#HWBT15">227</a>,<a href="#RWSWT16">310</a>,<a href="#SW17">375</a>], condensed matter physics [<a href="#Abrams_sim">1</a>,<a href="#Wu_sim">99</a>, <a href="#Ortiz">145</a>], relativistic quantum mechanics (the Dirac and Klein-Gordon equations) [<a href="#FML16">367</a>,<a href="#CJO17">369</a>,<a href="#Yepez11">370</a>,<a href="#Yepez13">371</a>], and open quantum systems [<a href="#CW16">376</a>, <a href="#KBGKE11">377</a>,<a href="#CL16">378</a>,<a href="#DPCSC15">379</a>,<a href="#ALL23">458</a>,<a href="#LLW24">499</a>,<a href="#WW24">501</a>,<a href="#PSW23">503</a>,<a href="#MSK22">504</a>,<a href="#PW23">505</a>,<a href="#PW23b">506</a>,<a href="#LW23">507</a>]. A related algorithm estimates steady-state properties of open quantum systems [<a href="#RS20">430</a>]. For quantum field theories, see <a href="#quantum_field_theory">Quantum Field Theory Simulation</a>. For algorithms estimating dynamical diagnostics, see <a href="#quantum_chaos">Quantum Chaos and Dynamical Correlations</a>.
 <br><br>
 
 <b id="quantum_field_theory">Algorithm:</b> Quantum Field Theory Simulation <br>
@@ -363,10 +363,14 @@ A function \(f:\{0,1\}^n \to \{0,1\}\) is a <i>k</i>-junta if it depends on at m
 <b>Description:</b> Given classical circuit descriptions of dynamics, perturbations, and local unitary observables, quantum computers can estimate average fidelity decay (Loschmidt echoes), which measures sensitivity to perturbations [<a href="#PBLO04">606</a>], and out-of-time-order correlators (OTOCs), which probe operator spreading and information scrambling [<a href="#SBSH16">607</a>]. For fidelity averaged uniformly over pure states and OTOCs at infinite temperature, the central primitive is a Hadamard test estimating a normalized trace using controlled forward and inverse evolution, one initialized control qubit, and a maximally mixed system register. These algorithms run in time polynomial in the size of the evolution circuits at the requested times and in inverse additive accuracy. Estimating four-point infinite-temperature OTOCs to inverse-polynomial additive accuracy is complete for this one-clean-qubit model (DQC1); no polynomial-time classical algorithm is known for general circuits [<a href="#RMS24">608</a>]. Related ancilla-based algorithms estimate multi-time correlation functions for efficiently preparable states [<a href="#PDECS14">609</a>], while phase estimation samples overlaps between unperturbed and perturbed spectral windows, giving coarse-grained information about local densities of states [<a href="#ELPC04">610</a>]. Special families can be classically tractable: first-order OTOCs of 1D Haar-random brickwork circuits admit polynomial-time classical approximation with a mean-squared-error guarantee averaged over circuits [<a href="#LMdWMA26">611</a>]. See also <a href="#hamiltonian_simulation">Simulating Quantum Hamiltonian Dynamics</a>.
 <br><br>
 
-<b>Algorithm:</b> Preparing Eigenstates and Thermal States <br>
-<b>Speedup:</b> Superpolynomial <br>
-<b>Description:</b>
-Although the problem of finding ground energies of local  Hamiltonians is QMA-complete and therefore probably requires exponential time on a quantum computer in the worst case, quantum algorithms have been developed to approximate ground states [<a href="#Aspuru_science">102</a>,<a href="#WKAH08">231</a>,<a href="#KA09">232</a>,<a href="#WBA11">233</a>,<a href="#TL13">234</a>,<a href="#W13">235</a>,<a href="#FKT16">308</a>,<a href="#SA15">321</a>,<a href="#SCV13">322</a>,<a href="#GTC17">373</a>,<a href="#BBK17">380</a>,<a href="#PKS17">381</a>], low energy states [<a href="#CDB24">463</a>], and thermal states [<a href="#Metropolis">132</a>,<a href="#Poulin_Wocjan">121</a>,<a href="#RGE12">281</a>,<a href="#KB16">282</a>,<a href="#CS16">307</a>,<a href="#CKB23">457</a>,<a href="#HMS22">491</a>,<a href="#CKG23">500</a>,<a href="#JI24">502</a>,<a href="#CKBG25thermal">619</a>] for some classes of Hamiltonians. Quantum algorithms have also been developed to prepare equilibrium states for some classes of master equations [<a href="#RS20">430</a>]. Efficient quantum algorithms have been also obtained for preparing certain classes of tensor network states [<a href="#SSVCW05">323</a>,<a href="#SHWCS07">324</a>,<a href="#GMC16">325</a>,<a href="#STV12">326</a>,<a href="#SCTVP13">327</a>,<a href="#SBE16">328</a>]. Interestingly, simulating Hamiltonian time evolution, as well as some problems preparing ground and thermal states can all be done as special cases of the quantum singular value transformation [<a href="#GSLW19">433</a>]. A versatile method for preparing eigenstates and thermal states of Hamiltonians by simulating a sequence of imaginary time evolutions and exploiting locality was introduced in [<a href="#MST20">533</a>]. Thermal gradient descent estimates local observables at approximate <em>local energy minima</em>, where no sufficiently small thermal perturbation from the specified local bath couplings reduces the expected energy by more than the tolerance times the perturbation strength [<a href="#CHPZ25">594</a>]. For polynomially bounded Hamiltonian norm, bath parameters, and inverse accuracy, the algorithm runs in polynomial quantum time; a polynomial-time classical algorithm for all instances would imply BPP=BQP.
+<b id="ground_excited_states">Algorithm:</b> Ground States and Selected Excited States <br>
+<b>Speedup:</b> Superpolynomial for some families, under complexity assumptions <br>
+<b>Description:</b> Given a Hamiltonian specified as a sum of local interactions, we may wish to estimate its ground energy, find an excitation energy, or measure an observable in a particular eigenstate. The decision version of estimating the ground energy of an arbitrary local Hamiltonian to inverse-polynomial precision is QMA-complete. Given a circuit for a trial state, phase estimation applied to Hamiltonian evolution returns each resolvable energy with probability determined by the trial state's weight in that eigenspace [<a href="#AL99eigenstates">682</a>]. Resolving a single nondegenerate level also prepares its eigenstate. With appreciable overlap and a known energy threshold in the gap above the ground state, polynomial filters can isolate the ground state [<a href="#GTC17">373</a>, <a href="#GSLW19">433</a>, <a href="#LT20ground">683</a>]. The rodeo algorithm filters around a selected energy, including an excited energy, using controlled evolution for random times and measurements of an ancillary qubit [<a href="#CLBQW21rodeo">684</a>]. Estimating a ground or designated low-lying energy to inverse-polynomial precision can be BQP-complete even with a classically described guiding state [<a href="#GL23guided">685</a>, <a href="#CFG23guided">686</a>]. At additive error equal to a fixed fraction of the sum of local-term norms, a randomized classical algorithm suffices in polynomial time given sample-and-query access to a guide with inverse-polynomial ground-state overlap [<a href="#LG25ground">687</a>]. Applications include molecular spectra and properties [<a href="#Aspuru_science">102</a>, <a href="#WKAH08">231</a>, <a href="#KA09">232</a>, <a href="#WBA11">233</a>, <a href="#TL13">234</a>, <a href="#W13">235</a>, <a href="#BBK17">380</a>, <a href="#PKS17">381</a>], frustration-free systems [<a href="#FKT16">308</a>, <a href="#SA15">321</a>, <a href="#SCV13">322</a>], and low-energy states of sparse random Hamiltonians [<a href="#CDB24">463</a>]. Other methods exploit tensor-network structure [<a href="#SSVCW05">323</a>, <a href="#SHWCS07">324</a>, <a href="#GMC16">325</a>, <a href="#STV12">326</a>, <a href="#SCTVP13">327</a>, <a href="#SBE16">328</a>] or approximate imaginary-time evolution [<a href="#MST20">533</a>]. Thermal gradient descent estimates local observables at an approximate <em>local energy minimum</em>, where no sufficiently weak thermal perturbation from the specified bath couplings can appreciably lower the energy. The algorithm runs in polynomial time for polynomially bounded parameters, and a polynomial-time classical algorithm with the same guarantee for all instances would imply BPP=BQP [<a href="#CHPZ25">594</a>].
+<br><br>
+
+<b id="thermal_states">Algorithm:</b> Thermal States and Gibbs Sampling <br>
+<b>Speedup:</b> Polynomial for some methods, superpolynomial for some sampling problems under complexity assumptions <br>
+<b>Description:</b> Given a local Hamiltonian <i>H</i> and inverse temperature <i>&beta;</i>, preparing the Gibbs state \(\rho_\beta=e^{-\beta H}/\operatorname{Tr}(e^{-\beta H})\) lets us estimate thermal observables or sample measurement outcomes. Several algorithms prepare this mixed state on a system register by discarding a bath or an auxiliary register [<a href="#Poulin_Wocjan">121</a>, <a href="#RGE12">281</a>, <a href="#CS16">307</a>, <a href="#HMS22">491</a>]. Imaginary-time evolution can also estimate thermal observables by averaging over an ensemble of pure states [<a href="#MST20">533</a>]. Quantum Metropolis algorithms extend Markov-chain sampling to quantum Hamiltonians [<a href="#Metropolis">132</a>, <a href="#JI24">502</a>]. For a nondegenerate spectrum and ideal energy estimation, Yung and Aspuru-Guzik use a quantum walk to prepare a purification of the Gibbs state, improving the dependence on the minimum Metropolis-chain gap <i>&delta;</i> along an <a href="#simulated_annealing">annealing schedule</a> from \(1/\delta\) to \(1/\sqrt{\delta}\) [<a href="#YAG12metropolis">688</a>]. Hamiltonian <a href="#decoded_quantum_interferometry">decoded quantum interferometry</a> uses coherent decoding of a code defined by the Pauli terms of <i>H</i> and an auxiliary state that accounts for which terms anticommute. It prepares a purification whose system register has density matrix proportional to \(P(H)^2\). Choosing a polynomial <i>P</i> that approximates \(e^{-\beta x/2}\) thus gives the approximate Gibbs density matrix [<a href="#SLS25">546</a>, <a href="#BGL26hdqi">697</a>]. For commuting Pauli Hamiltonians with uniformly random signs, the error threshold of an efficient quantum decoder determines the lowest temperature this method can reach [<a href="#PQFG26decoding">698</a>]. Another approach simulates dissipative dynamics that relax to the Gibbs state up to a controlled error [<a href="#KB16">282</a>, <a href="#CKB23">457</a>]. Efficiently implementable continuous- and discrete-time updates satisfy exact quantum detailed balance [<a href="#CKG23">500</a>, <a href="#CKBG25thermal">619</a>, <a href="#GCDK24glauber">689</a>]. Their total cost depends on the mixing time, which can be logarithmic in system size at sufficiently high temperatures for local lattice Hamiltonians [<a href="#RFA26thermalization">690</a>, <a href="#RFA26optimal">691</a>]. For short-range spin chains, polylogarithmic-depth quantum circuits suffice at every fixed positive temperature [<a href="#BC26spin">692</a>], where efficient classical tensor-network approximations also exist [<a href="#KAA21thermal">693</a>]. For certain commuting local Hamiltonians at fixed temperature, quantum circuits efficiently sample computational-basis outcomes for which even approximate classical sampling is hard under conjectures about shallow quantum circuits [<a href="#BCL24gibbs">694</a>, <a href="#RW26gibbs">695</a>]. At sufficiently high temperatures for bounded-degree, bounded-strength interactions, these measurement outcomes can be sampled efficiently by a classical algorithm [<a href="#BLMT24thermal">696</a>]. For certain random classical Ising spin glasses, DQI approximately prepares a <em>q-sample</em> of the Gibbs distribution over spin configurations, the pure state \(\sum_x\sqrt{p_\beta(x)}\,|x\rangle\). The mixed Gibbs state for the same system is \(\sum_x p_\beta(x)|x\rangle\langle x|\). Measuring the q-sample yields a classical configuration. A classical algorithm based on Prange decoding samples from the same distribution at the same temperatures, including in part of the shattered phase where Glauber dynamics mixes exponentially slowly [<a href="#ZSSJ26shattered">699</a>].
 <br><br>
 
 <b>Algorithm:</b> Knot Invariants <br>
@@ -397,9 +401,9 @@ Freedman [<a href="#Freedman">42</a>,
 <b>Description:</b> Let <i>C</i> be a code on <i>n</i> bits, <i>i.e.</i> a subset of \( \mathbb{Z}_2^n \). The weight enumerator of <i>C</i> is  \( S_C(x,y) = \sum_{c \in C} x^{|c|} y^{n-|c|} \) where  |<i>c</i>| denotes the Hamming weight of <i>c</i>. Weight enumerators have many uses in the study of classical codes. If <i>C</i> is a linear code, it can be defined by \( C = \{c: Ac = 0\} \) where <i>A</i> is a matrix over \( \mathbb{Z}_2 \) In this case \( S_C(x,y) = \sum_{c:Ac=0} x^{|c|} y^{n-|c|} \). Quadratically signed weight enumerators (QWGTs) are a generalization of this: \( S(A,B,x,y) = \sum_{c:Ac=0} (-1)^{c^T B c} x^{|c|} y^{n-|c|} \). Now consider the following special case. Let <i>A</i> be an \( n \times n \) matrix over \( \mathbb{Z}_2 \) such that diag(<i>A</i>)=I. Let lwtr(<i>A</i>) be the lower triangular matrix resulting from setting all entries above the diagonal in <i>A</i> to zero. Let <i>l,k</i> be positive integers. Given the promise that \( |S(A,\mathrm{lwtr}(A),k,l)| \geq \frac{1}{2} (k^2+l^2)^{n/2} \) the problem of determining the sign of \( S(A,\mathrm{lwtr}(A),k,l) \) is  BQP-complete, as shown by Knill and Laflamme in [<a href="#Knill_QWGT">65</a>]. The evaluation of QWGTs is also closely related to the evaluation of Ising and Potts model partition functions [<a href="#Lidar_Ising">67</a>,<a href="#Geraci_QWGT1">45</a>,<a href="#Geraci_QWGT2">46</a>].
 <br><br>
 
-<b>Algorithm:</b> Simulated Annealing <br>
+<b id="simulated_annealing">Algorithm:</b> Simulated Annealing <br>
 <b>Speedup:</b> Polynomial <br>
-<b>Description:</b> In simulated annealing, one has a series of Markov chains defined by stochastic matrices \( M_1, M_2,\ldots,M_n \). These are slowly varying in the sense that their limiting distributions \( pi_1, \pi_2, \ldots, \pi_n \) satisfy \( |\pi_{t+1} -\pi_t| \lt \epsilon \) for some small \( \epsilon \). These distributions can often be thought of as thermal distributions at successively lower temperatures. If \( \pi_1 \) can be easily prepared, then by applying this series of Markov chains one can sample from \( \pi_n \). Typically, one wishes for \( \pi_n \) to be a distribution over good solutions to some optimization problem. Let \( \delta_i \) be the gap between the largest and second largest eigenvalues of \( M_i \). Let \( \delta = \min_i \delta_i \). The run time of this classical algorithm is proportional to \(  1/\delta \). Building upon results of Szegedy [<a href="#Szegedy_arxiv">135</a>,<a href="#Szegedy">85</a>], Somma <i>et al.</i> have shown [<a href="#Somma">84</a>, <a href="#SBBK08">177</a>] that quantum computers can sample from \( \pi_n \) with a runtime proportional to \( 1/\sqrt{\delta} \). Additional methods by which classical Markov chain Monte Carlo algorithms can be sped up using quantum walks are given in [<a href="#M15b">265</a>].
+<b>Description:</b> In simulated annealing, one has a series of Markov chains defined by stochastic matrices \( M_1, M_2,\ldots,M_n \). These are slowly varying in the sense that their limiting distributions \( \pi_1, \pi_2, \ldots, \pi_n \) satisfy \( |\pi_{t+1} -\pi_t| \lt \epsilon \) for some small \( \epsilon \). These distributions can often be thought of as thermal distributions at successively lower temperatures. If \( \pi_1 \) can be easily prepared, then by applying this series of Markov chains one can sample from \( \pi_n \). Typically, one wishes for \( \pi_n \) to be a distribution over good solutions to some optimization problem. Let \( \delta_i \) be the gap between the largest and second largest eigenvalues of \( M_i \). Let \( \delta = \min_i \delta_i \). The run time of this classical algorithm is proportional to \(  1/\delta \). Building upon results of Szegedy [<a href="#Szegedy_arxiv">135</a>,<a href="#Szegedy">85</a>], Somma <i>et al.</i> have shown [<a href="#Somma">84</a>, <a href="#SBBK08">177</a>] that a quantum walk can prepare the <em>q-sample</em> \(\sum_x\sqrt{\pi_n(x)}\,|x\rangle\) with runtime scaling as \(1/\sqrt{\delta}\) in the minimum gap. Measuring this state samples from the final distribution. Additional methods by which classical Markov chain Monte Carlo algorithms can be sped up using quantum walks are given in [<a href="#M15b">265</a>].
 <br><br>
 
 <b>Algorithm:</b> String Rewriting <br>
@@ -455,11 +459,11 @@ algorithm to find the minimum of a quadratic form in <i>d</i> dimensions using <
 Remarkably general results in [<a href="#CML18">418</a>,<a href="#CMH19">419</a>,<a href="#AGG18">420</a>] give quantum speedups for convex optimization and volume estimation of convex bodies, as well as query complexity lower bounds. Roughly speaking these results show that for convex optimization and volume estimation in <i>d</i> dimensions one gets a quadratic speedup in <i>d</i> just as was found earlier for the special case of minimizing quadratic forms. As shown in [<a href="#Roetteler_quad">130</a>,<a href="#Montanaro_polynomials">146</a>], quadratic forms and multilinear polynomials in <i>d</i> variables over a finite field may be extracted with a factor of <i>d</i> fewer quantum queries than are required classically. In [<a href="#AG23">461</a>] a quantum algorithm is given that achieves a polynomial speedup for linear programming. There are also quantum speedups for combinatorial optimization problems that, relative to the natural topology of the search space, lack local optima other than the global optimum. In particular, single query quantum algorithms for finding the minima of basins based on Hamming  distance were given in [<a href="#Hogg">147</a>,<a href="#Hunziker_Meyer">148</a>,<a href="#MP09">223</a>]. Some no-go results on quantum speedup for general convex optimization in the presence of an oracle for gradients are given in [<a href="#GKN20">477</a>]. A quadratic speedup for convex optimization problems arising in the context of linear regression is given in [<a href="#CdW21">497</a>]. Quantum algorithms for stochastic convex optimization output a classical approximate minimizer using multivariate quantum mean estimation and variance reduction [<a href="#SZ23stochastic">673</a>]; later work improves the dimension dependence by controlling estimation error in every direction [<a href="#MOSZ25isotropic">674</a>]. For additive optimization error <i>&epsilon;</i>, at fixed dimension and problem parameters, these methods reduce stochastic-gradient query complexity from \(\Theta(\epsilon^{-2})\) to \(\widetilde{O}(\epsilon^{-1})\). They require coherent access to a gradient-sampling procedure and its inverse, implementable without QRAM when the input is a compact classical sampling program; the stated speedups concern query complexity. See also: <a href="#gradients">Gradient Estimation</a> and <a href="#semidefinite">Semidefinite Programming</a>.
 <br><br>
 
-<b>Algorithm:</b> Optimization by Decoded Quantum Interferometry<br>
+<b id="decoded_quantum_interferometry">Algorithm:</b> Optimization by Decoded Quantum Interferometry<br>
 <b>Speedup:</b> Superpolynomial <br>
 <b>Implementation:</b> <a href="https://short.classiq.io/dqi">Classiq</a><br>
 <b>Description:</b>
-In [<a href="#JSW25">453</a>] a method called Decoded Quantum Interferometry (DQI) is introduced which reduces optimization problems to decoding problems using quantum Fourier transforms. This produces approximate optima, where the number of constraints satisfied is determined by the number of errors that can be decoded. If each constraint depends on a limited number of variables then the resulting decoding problem is for a classical LDPC code. These can be decoded from large numbers of errors using efficient classical algorithms such as belief propagation. Additional structure in the constraints also translates over to the decoding problem and can in some cases be exploited. In particular, certain problems of finding a degree <i>n</i> polynomial over a finite field \( \mathbb{F}_p \) that approximates as well as possible a given data set are reduced via DQI to decoding of Reed-Solomon codes. Because efficient classical algorithms are known that decode Reed-Solomon codes with many errors (half their distance), DQI achieves a very good approximation to the original polynomial regression problems, which is not known to be achievable by any classical polynomial time algorithm, thus achieving apparent exponential speedup. Improved quantum decoding methods, which yield an expansion in the parameter regime for which DQI can satisfy all constraints in the OPI problem were introduced in [<a href="#CT24">534</a>]. An apparent superpolynomial speedup by DQI for a problem related to algebraic geometry codes is given in [<a href="#GJ25">547</a>]. A limitation on the the performance of DQI applied to MaxCut is proven in [<a href="#P25">545</a>]. A generalization of DQI for preparing Gibbs states and low energy eigenstates of Hamiltonians is given in [<a href="#SLS25">546</a>]. The results of [<a href="#SOK24">454</a>] giving a quartic speedup for a problem of planted inference and the results of [<a href="#YZ24">455</a>] giving an exponential separation between quantum and classical query complexity for a random oracle, although not originally phrased as quantum optimization algorithms, bear close relationships to DQI. DQI is a quantum algorithm built upon Regev's reduction [<a href="#Regev_lattice">78</a>,<a href="#Aharonov_Tashma">5</a>], and as such, can benefit from recent insights into this reduction, such as [<a href="#CT23">548</a>,<a href="#BCT25">549</a>,<a href="#BH25">550</a>,<a href="#BC25">551</a>].
+In [<a href="#JSW25">453</a>] a method called Decoded Quantum Interferometry (DQI) is introduced which reduces optimization problems to decoding problems using quantum Fourier transforms. This produces approximate optima, where the number of constraints satisfied is determined by the number of errors that can be decoded. If each constraint depends on a limited number of variables then the resulting decoding problem is for a classical LDPC code. These can be decoded from large numbers of errors using efficient classical algorithms such as belief propagation. Additional structure in the constraints also translates over to the decoding problem and can in some cases be exploited. In particular, certain problems of finding a degree <i>n</i> polynomial over a finite field \( \mathbb{F}_p \) that approximates as well as possible a given data set are reduced via DQI to decoding of Reed-Solomon codes. Because efficient classical algorithms are known that decode Reed-Solomon codes with many errors (half their distance), DQI achieves a very good approximation to the original polynomial regression problems, which is not known to be achievable by any classical polynomial time algorithm, thus achieving apparent exponential speedup. Improved quantum decoding methods, which yield an expansion in the parameter regime for which DQI can satisfy all constraints in the OPI problem were introduced in [<a href="#CT24">534</a>]. An apparent superpolynomial speedup by DQI for a problem related to algebraic geometry codes is given in [<a href="#GJ25">547</a>]. A limitation on the the performance of DQI applied to MaxCut is proven in [<a href="#P25">545</a>]. A generalization of DQI for preparing <a href="#thermal_states">Gibbs states</a> and low energy eigenstates of Hamiltonians is given in [<a href="#SLS25">546</a>]. The results of [<a href="#SOK24">454</a>] giving a quartic speedup for a problem of planted inference and the results of [<a href="#YZ24">455</a>] giving an exponential separation between quantum and classical query complexity for a random oracle, although not originally phrased as quantum optimization algorithms, bear close relationships to DQI. DQI is a quantum algorithm built upon Regev's reduction [<a href="#Regev_lattice">78</a>,<a href="#Aharonov_Tashma">5</a>], and as such, can benefit from recent insights into this reduction, such as [<a href="#CT23">548</a>,<a href="#BCT25">549</a>,<a href="#BH25">550</a>,<a href="#BC25">551</a>].
 <br><br>
 
 <b id="linear_systems">Algorithm:</b> Linear Systems<br>
@@ -547,7 +551,7 @@ time compute to polynomial precision various expectation values of operators wit
 <b id="neural_probabilistic_models">Algorithm:</b> Neural Networks and Probabilistic Models <br>
 <b>Speedup:</b> Polynomial to superpolynomial for specified tasks; general neural-network training speedup unknown<br>
 <b>Implementation:</b> <a href="https://short.classiq.io/autoencoder">Classiq (Autoencoder)</a>, <a href="https://pennylane.ai/qml/demos/tutorial_variational_classifier">PennyLane</a><br>
-<b>Description:</b> Given classical examples or a classically specified probabilistic model, the tasks include learning parameters, predicting labels, and sampling conditional distributions. For Bayesian networks with bounded indegree, quantum rejection sampling constructs explicit circuits and quadratically improves the dependence on the probability of the observed evidence relative to classical rejection sampling [<a href="#LYC14Bayes">657</a>]. For certain cryptographically defined distributions, Shor's discrete-logarithm algorithm recovers a hidden key from ordinary classical samples and outputs an efficient classical sampler [<a href="#SSHE21distributions">666</a>] or probability evaluator [<a href="#PSES23density">667</a>]; no polynomial-time classical learner exists under the decisional Diffie&ndash;Hellman assumption. For certain quantum generative models specified classically, parent-Hamiltonian preparation using phase estimation enables polynomial-time conditional-probability and gradient estimation that would be classically intractable if BPP differs from BQP [<a href="#GZD18generative">669</a>]. These constructions avoid QRAM and retain their advantage after reading the input; the last result requires suitable spectral gaps and state overlaps and does not establish efficient convergence of full training. Perceptron algorithms use search and amplitude amplification to accelerate training subroutines [<a href="#WKS16">341</a>], while Boltzmann-machine gradient estimation uses coherent Gibbs-state preparation and amplitude estimation, with costs depending on preparation success probabilities and coherent data access [<a href="#WKS14">221</a>]. Related methods address inference in Markov logic networks [<a href="#WG17">349</a>] and Bayesian neural networks [<a href="#ZPK19">403</a>]. Algorithms for feedforward and convolutional networks approximate forward and backward passes using inner-product estimation and QRAM [<a href="#AHKZ20NN">658</a>,<a href="#KLP20CNN">659</a>]. Their bounds depend on precision and data-dependent norms and assume efficient QRAM access; loading arbitrary data and weights must be included in a full runtime comparison, and classical counterparts can match the network-dimension dependence in [<a href="#AHKZ20NN">658</a>]. These subroutine bounds do not establish a general speedup for complete training. Foundational model proposals include variational circuits trained on classical examples [<a href="#MNF18circuit">676</a>] and quantum Boltzmann machines modeling classical data with a quantum Gibbs distribution [<a href="#AARBM16">348</a>]; neither establishes a general computational speedup for training. For broader context, see [<a href="#BWPRWL16">333</a>]. See also <a href="#adiabatic">Adiabatic Algorithms</a> and the stochastic-optimization results under <a href="#convex_optimization">Convex Optimization</a>.
+<b>Description:</b> Given classical examples or a classically specified probabilistic model, the tasks include learning parameters, predicting labels, and sampling conditional distributions. For Bayesian networks with bounded indegree, quantum rejection sampling constructs explicit circuits and quadratically improves the dependence on the probability of the observed evidence relative to classical rejection sampling [<a href="#LYC14Bayes">657</a>]. For certain cryptographically defined distributions, Shor's discrete-logarithm algorithm recovers a hidden key from ordinary classical samples and outputs an efficient classical sampler [<a href="#SSHE21distributions">666</a>] or probability evaluator [<a href="#PSES23density">667</a>]; no polynomial-time classical learner exists under the decisional Diffie&ndash;Hellman assumption. For certain quantum generative models specified classically, parent-Hamiltonian preparation using phase estimation enables polynomial-time conditional-probability and gradient estimation that would be classically intractable if BPP differs from BQP [<a href="#GZD18generative">669</a>]. These constructions avoid QRAM and retain their advantage after reading the input; the last result requires suitable spectral gaps and state overlaps and does not establish efficient convergence of full training. Perceptron algorithms use search and amplitude amplification to accelerate training subroutines [<a href="#WKS16">341</a>], while Boltzmann-machine gradient estimation uses q-sampling of the classical Gibbs distribution over visible and hidden units together with amplitude estimation, with costs depending on preparation success probabilities and coherent data access [<a href="#WKS14">221</a>]. Related methods address inference in Markov logic networks [<a href="#WG17">349</a>] and Bayesian neural networks [<a href="#ZPK19">403</a>]. Algorithms for feedforward and convolutional networks approximate forward and backward passes using inner-product estimation and QRAM [<a href="#AHKZ20NN">658</a>,<a href="#KLP20CNN">659</a>]. Their bounds depend on precision and data-dependent norms and assume efficient QRAM access; loading arbitrary data and weights must be included in a full runtime comparison, and classical counterparts can match the network-dimension dependence in [<a href="#AHKZ20NN">658</a>]. These subroutine bounds do not establish a general speedup for complete training. Foundational model proposals include variational circuits trained on classical examples [<a href="#MNF18circuit">676</a>] and quantum Boltzmann machines modeling classical data with a quantum Gibbs distribution [<a href="#AARBM16">348</a>]; neither establishes a general computational speedup for training. For broader context, see [<a href="#BWPRWL16">333</a>]. See also <a href="#adiabatic">Adiabatic Algorithms</a> and the stochastic-optimization results under <a href="#convex_optimization">Convex Optimization</a>.
 <br><br>
 
 <b id="reinforcement_learning">Algorithm:</b> Reinforcement Learning <br>
@@ -6011,6 +6015,165 @@ Han Zhong, Jiachen Hu, Yecheng Xue, Tongyang Li, and Liwei Wang
   Oded Regev
   <br>On Lattices, Learning with Errors, Random Linear Codes, and Cryptography
   <br><em><a href="https://doi.org/10.1145/1568318.1568324">Journal of the ACM</a></em>, 56(6), 2009.
+  <br><br>
+</dd>
+
+<dt id="AL99eigenstates">682</dt>
+<dd>
+  Daniel S. Abrams and Seth Lloyd
+  <br>Quantum Algorithm Providing Exponential Speed Increase for Finding Eigenvalues and Eigenvectors
+  <br><em><a href="https://doi.org/10.1103/PhysRevLett.83.5162">Physical Review Letters</a></em> 83, 5162&ndash;5165, 1999.
+  <br>[<a href="https://arxiv.org/abs/quant-ph/9807070">arXiv:quant-ph/9807070</a>]
+  <br><br>
+</dd>
+
+<dt id="LT20ground">683</dt>
+<dd>
+  Lin Lin and Yu Tong
+  <br>Near-optimal ground state preparation
+  <br><em><a href="https://doi.org/10.22331/q-2020-12-14-372">Quantum</a></em> 4, 372, 2020.
+  <br>[<a href="https://arxiv.org/abs/2002.12508">arXiv:2002.12508</a>]
+  <br><br>
+</dd>
+
+<dt id="CLBQW21rodeo">684</dt>
+<dd>
+  Kenneth Choi, Dean Lee, Joey Bonitati, Zhengrong Qian, and Jacob Watkins
+  <br>Rodeo Algorithm for Quantum Computing
+  <br><em><a href="https://doi.org/10.1103/PhysRevLett.127.040505">Physical Review Letters</a></em> 127, 040505, 2021.
+  <br>[<a href="https://arxiv.org/abs/2009.04092">arXiv:2009.04092</a>]
+  <br><br>
+</dd>
+
+<dt id="GL23guided">685</dt>
+<dd>
+  Sevag Gharibian and François Le Gall
+  <br>Dequantizing the Quantum Singular Value Transformation: Hardness and Applications to Quantum Chemistry and the Quantum PCP Conjecture
+  <br><em><a href="https://doi.org/10.1137/22M1513721">SIAM Journal on Computing</a></em> 52(4), 1009&ndash;1038, 2023.
+  <br>[<a href="https://arxiv.org/abs/2111.09079">arXiv:2111.09079</a>]
+  <br><br>
+</dd>
+
+<dt id="CFG23guided">686</dt>
+<dd>
+  Chris Cade, Marten Folkertsma, Sevag Gharibian, Ryu Hayakawa, François Le Gall, Tomoyuki Morimae, and Jordi Weggemans
+  <br>Improved Hardness Results for the Guided Local Hamiltonian Problem
+  <br>In <em><a href="https://doi.org/10.4230/LIPIcs.ICALP.2023.32">Proceedings of ICALP 2023</a></em>, LIPIcs 261, pp. 32:1&ndash;32:19, 2023.
+  <br>[<a href="https://arxiv.org/abs/2207.10250">arXiv:2207.10250</a>]
+  <br><br>
+</dd>
+
+<dt id="LG25ground">687</dt>
+<dd>
+  François Le Gall
+  <br>Classical Algorithms for Constant Approximation of the Ground State Energy of Local Hamiltonians
+  <br>In <em><a href="https://doi.org/10.4230/LIPIcs.ESA.2025.73">Proceedings of ESA 2025</a></em>, LIPIcs 351, pp. 73:1&ndash;73:19, 2025.
+  <br>[<a href="https://arxiv.org/abs/2410.21833">arXiv:2410.21833</a>]
+  <br><br>
+</dd>
+
+<dt id="YAG12metropolis">688</dt>
+<dd>
+  Man-Hong Yung and Alán Aspuru-Guzik
+  <br>A quantum&ndash;quantum Metropolis algorithm
+  <br><em><a href="https://doi.org/10.1073/pnas.1111758109">Proceedings of the National Academy of Sciences</a></em> 109, 754&ndash;759, 2012.
+  <br>[<a href="https://arxiv.org/abs/1011.1468">arXiv:1011.1468</a>]
+  <br><br>
+</dd>
+
+<dt id="GCDK24glauber">689</dt>
+<dd>
+  András Gilyén, Chi-Fang Chen, João F. Doriguello, and Michael J. Kastoryano
+  <br>Quantum generalizations of Glauber and Metropolis dynamics
+  <br>Preprint, 2024 (revised 2026).
+  <br>[<a href="https://arxiv.org/abs/2405.20322">arXiv:2405.20322</a>]
+  <br><br>
+</dd>
+
+<dt id="RFA26thermalization">690</dt>
+<dd>
+  Cambyse Rouzé, Daniel Stilck França, and Álvaro M. Alhambra
+  <br>Efficient thermalization and universal quantum computing with quantum Gibbs samplers
+  <br><em><a href="https://doi.org/10.1038/s41567-026-03246-y">Nature Physics</a></em> 22, 1123&ndash;1127, 2026.
+  <br>[<a href="https://arxiv.org/abs/2403.12691">arXiv:2403.12691</a>]
+  <br><br>
+</dd>
+
+<dt id="RFA26optimal">691</dt>
+<dd>
+  Cambyse Rouzé, Daniel Stilck França, and Álvaro M. Alhambra
+  <br>Optimal Quantum Algorithm for Gibbs State Preparation
+  <br><em><a href="https://doi.org/10.1103/lhht-svmn">Physical Review Letters</a></em> 136, 060601, 2026.
+  <br>[<a href="https://arxiv.org/abs/2411.04885">arXiv:2411.04885</a>]
+  <br><br>
+</dd>
+
+<dt id="BC26spin">692</dt>
+<dd>
+  Thiago Bergamaschi and Chi-Fang Chen
+  <br>Fast Mixing of Quantum Spin Chains at All Temperatures
+  <br>In <em><a href="https://doi.org/10.1145/3798129.3800798">Proceedings of STOC 2026</a></em>, pp. 835&ndash;844, 2026.
+  <br>[<a href="https://arxiv.org/abs/2510.08533">arXiv:2510.08533</a>]
+  <br><br>
+</dd>
+
+<dt id="KAA21thermal">693</dt>
+<dd>
+  Tomotaka Kuwahara, Álvaro M. Alhambra, and Anurag Anshu
+  <br>Improved Thermal Area Law and Quasilinear Time Algorithm for Quantum Gibbs States
+  <br><em><a href="https://doi.org/10.1103/PhysRevX.11.011047">Physical Review X</a></em> 11, 011047, 2021.
+  <br>[<a href="https://arxiv.org/abs/2007.11174">arXiv:2007.11174</a>]
+  <br><br>
+</dd>
+
+<dt id="BCL24gibbs">694</dt>
+<dd>
+  Thiago Bergamaschi, Chi-Fang Chen, and Yunchao Liu
+  <br>Quantum Computational Advantage with Constant-Temperature Gibbs Sampling
+  <br>In <em><a href="https://doi.org/10.1109/FOCS61266.2024.00071">Proceedings of FOCS 2024</a></em>, pp. 1063&ndash;1085, 2024.
+  <br>[<a href="https://arxiv.org/abs/2404.14639">arXiv:2404.14639</a>]
+  <br><br>
+</dd>
+
+<dt id="RW26gibbs">695</dt>
+<dd>
+  Joel Rajakumar and James D. Watson
+  <br>Gibbs Sampling gives Quantum Advantage at Constant Temperatures with \(O(1)\)-Local Hamiltonians
+  <br><em><a href="https://doi.org/10.22331/q-2026-01-22-1981">Quantum</a></em> 10, 1981, 2026.
+  <br>[<a href="https://arxiv.org/abs/2408.01516">arXiv:2408.01516</a>]
+  <br><br>
+</dd>
+
+<dt id="BLMT24thermal">696</dt>
+<dd>
+  Ainesh Bakshi, Allen Liu, Ankur Moitra, and Ewin Tang
+  <br>High-Temperature Gibbs States are Unentangled and Efficiently Preparable
+  <br>In <em><a href="https://doi.org/10.1109/FOCS61266.2024.00068">Proceedings of FOCS 2024</a></em>, pp. 1027&ndash;1036, 2024.
+  <br>[<a href="https://arxiv.org/abs/2403.16850">arXiv:2403.16850</a>]
+  <br><br>
+</dd>
+
+<dt id="BGL26hdqi">697</dt>
+<dd>
+  Kaifeng Bu, Weichen Gu, and Xiang Li
+  <br>Hamiltonian Decoded Quantum Interferometry for General Pauli Hamiltonians
+  <br><em><a href="https://arxiv.org/abs/2601.18773">arXiv:2601.18773</a></em>, 2026.
+  <br><br>
+</dd>
+
+<dt id="PQFG26decoding">698</dt>
+<dd>
+  Christophe Piveteau, Yihui Quek, and M. Isabel Franco Garrido
+  <br>Gibbs state preparation through quantum decoding
+  <br><em><a href="https://arxiv.org/abs/2610.03566">arXiv:2610.03566</a></em>, 2026.
+  <br><br>
+</dd>
+
+<dt id="ZSSJ26shattered">699</dt>
+<dd>
+  Leo Zhou, Noah Shutty, Mark Sellke, and Stephen P. Jordan
+  <br>Gibbs Sampling in the Shattered Phase by Decoded Quantum Interferometry
+  <br><em><a href="https://arxiv.org/abs/2609.40345">arXiv:2609.40345</a></em>, 2026.
   <br><br>
 </dd>
 
