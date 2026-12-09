@@ -78,6 +78,11 @@
  The number field \( \mathbb{Q}(\theta) \) is said to be of degree <i>d</i> if the lowest degree polynomial of which \( \theta \) is a root has degree <i>d</i>. The set \( \mathcal{O} \) of elements of \( \mathbb{Q}(\theta) \) which are roots of monic polynomials in \( \mathbb{Z}[x] \) forms a ring, called the ring of integers of \( \mathbb{Q}(\theta) \), which is a Dedekind domain. For a Dedekind domain, the nonzero fractional ideals modulo the nonzero principal ideals form a group called the class group. As shown by Hallgren [<a href="#Hallgren_unit">50</a>], a quantum computer can find a set of generators for the class group of the ring of integers of any constant degree number field, given a description of \( \theta \), in time poly(log(\( | \mathcal{O} | \))). An improved quantum algorithm, whose runtime is also polynomial in <i>d</i> was subsequently given in [<a href="#Biasse_Song16">329</a>]. No polynomial time classical algorithm for these problems are known. See also <a href="#abelian_HSP">Abelian hidden subgroup</a> and <a href="#structured_lattices">Algebraically Structured Lattice Problems</a>.
 <br><br>
 
+<b id="exact_shortest_vector">Algorithm:</b> Exact Shortest Lattice Vector <br>
+<b>Speedup:</b> Polynomial <br>
+<b>Description:</b> Given a basis for a lattice of rank <i>n</i>, find a nonzero integer combination of the basis vectors having minimum Euclidean length. Early quantum algorithms accelerate lattice sieving using Grover search or quantum walks [<a href="#LMP13">262</a>, <a href="#CL21">536</a>]. Aggarwal, Chen, Kumar, and Shen use bounded-distance decoding to generate candidate lattice vectors and quantum minimum finding to search among them. Up to factors of \(2^{o(n)}\), their algorithm runs in \(2^{0.950n}\) time using \(2^{0.5n}\) classical space and polynomially many qubits. With an additional \(2^{0.293n}\) words of QRAM, the time falls to \(2^{0.835n}\) [<a href="#ACKS25svp">723</a>]. Hhan, Kim, Kim, and Laarhoven obtain faster algorithms by generating lists of vectors in a denser lattice and combining them in stages to recover a shortest vector of the input lattice. Their randomized classical algorithm takes \(2^{0.409n+o(n)}\) time. Using quantum search to accelerate the list operations, their quantum algorithm takes \(2^{0.247n+o(n)}\) time and space, assuming QRAM for the stored lists. Both bounds apply to arbitrary input lattices [<a href="#HKKL26svp">724</a>].
+<br><br>
+
 <b id="structured_lattices">Algorithm:</b> Algebraically Structured Lattice Problems <br>
 <b>Speedup:</b> Superpolynomial <br>
 <b>Description:</b> An ideal in the ring of integers of a number field defines a lattice under its canonical embedding; ideal lattices are the rank-one case of module lattices. Given the number field and a basis of such a lattice of dimension <i>n</i>, we seek a nonzero vector whose Euclidean norm approximates that of the shortest nonzero vector. For principal ideals in prime-power cyclotomic rings, quantum polynomial-time algorithms achieve an approximation factor of \(\exp(\widetilde{O}(\sqrt{n}))\) [<a href="#CDPR16">596</a>]; under number-theoretic assumptions, this extends to arbitrary ideals and cyclotomic conductors [<a href="#CDW21">597</a>]. No polynomial-time classical algorithm is known for these general guarantees. The algorithms combine quantum Fourier sampling for continuous Abelian hidden subgroup problems, used to compute principal-ideal generators and <i>S</i>-unit groups [<a href="#Biasse_Song16">329</a>], with classical lattice rounding and Stickelberger class relations. Related techniques recover unusually short generators under suitable promises [<a href="#CDPR16">596</a>], and heuristic refinements improve the concrete approximation factors [<a href="#DPW19">599</a>]. Extensions to arbitrary number fields give heuristic classical and quantum time-approximation tradeoffs, with further practical refinements, but require exponential preprocessing depending on the field [<a href="#PHS19">598</a>, <a href="#BR20">600</a>]. Allowing quasipolynomial quantum time gives stronger approximation guarantees [<a href="#Anthropic26lattices">679</a>]. Consider a module lattice of rank <i>k</i> over \(\mathbb Z[x]/(x^n+1)\), where <i>n</i> is a power of two. As a lattice over the integers it has dimension \(kn\). When <i>k</i> is at most polylogarithmic in <i>n</i>, a quantum algorithm can find a short nonzero lattice vector, a full set of short linearly independent lattice vectors, or a lattice point near a given target, in each case within a factor \(O(kn)\) of the optimum. A central primitive is Regev's use of the quantum Fourier transform to turn a decoder for one lattice into a discrete Gaussian sampler on its dual [<a href="#Regev09LWE">681</a>]. A separate algorithm achieves polynomial approximation factors for short vectors in ideals of arbitrary cyclotomic fields [<a href="#Anthropic26lattices">679</a>]. One obstacle to practical use is the dimension of the auxiliary lattices. Even for a rank-one ideal, the algorithm giving the linear approximation factor calls a sampler on lattices of dimension greater than \(n^{208}\). Obtaining a comparable approximation using smaller auxiliary lattices is an open problem. See also <a href="#principal_ideal">Principal Ideal</a>, <a href="#class_group">Class Group</a>, <a href="#orthogonal_lattice_decomposition">Orthogonal Lattice Decomposition</a>, and <a href="#quantum_cryptanalysis">Quantum Cryptanalysis</a>.
@@ -364,7 +369,7 @@ A function \(f:\{0,1\}^n \to \{0,1\}\) is a <i>k</i>-junta if it depends on at m
 <br><br>
 
 <b id="ground_excited_states">Algorithm:</b> Ground States and Selected Excited States <br>
-<b>Speedup:</b> Superpolynomial for some families, under complexity assumptions <br>
+<b>Speedup:</b> Superpolynomial for some families. <br>
 <b>Description:</b> Given a Hamiltonian specified as a sum of local interactions, we may wish to estimate its ground energy, find an excitation energy, or measure an observable in a particular eigenstate. The decision version of estimating the ground energy of an arbitrary local Hamiltonian to inverse-polynomial precision is QMA-complete. Given a circuit for a trial state, phase estimation applied to Hamiltonian evolution returns each resolvable energy with probability determined by the trial state's weight in that eigenspace [<a href="#AL99eigenstates">682</a>]. Resolving a single nondegenerate level also prepares its eigenstate. With appreciable overlap and a known energy threshold in the gap above the ground state, polynomial filters can isolate the ground state [<a href="#GTC17">373</a>, <a href="#GSLW19">433</a>, <a href="#LT20ground">683</a>]. The rodeo algorithm filters around a selected energy, including an excited energy, using controlled evolution for random times and measurements of an ancillary qubit [<a href="#CLBQW21rodeo">684</a>]. Estimating a ground or designated low-lying energy to inverse-polynomial precision can be BQP-complete even with a classically described guiding state [<a href="#GL23guided">685</a>, <a href="#CFG23guided">686</a>]. At additive error equal to a fixed fraction of the sum of local-term norms, a randomized classical algorithm suffices in polynomial time given sample-and-query access to a guide with inverse-polynomial ground-state overlap [<a href="#LG25ground">687</a>]. Applications include molecular spectra and properties [<a href="#Aspuru_science">102</a>, <a href="#WKAH08">231</a>, <a href="#KA09">232</a>, <a href="#WBA11">233</a>, <a href="#TL13">234</a>, <a href="#W13">235</a>, <a href="#BBK17">380</a>, <a href="#PKS17">381</a>], frustration-free systems [<a href="#FKT16">308</a>, <a href="#SA15">321</a>, <a href="#SCV13">322</a>], and low-energy states of sparse random Hamiltonians [<a href="#CDB24">463</a>]. For noncommuting local projectors satisfying the symmetric Lovász condition, Gilyén and Sattath use weak measurements and the quantum Zeno effect to prepare an approximate common ground state in polynomial time, provided the sum over every nonempty subset of the projectors has a spectral gap at least inverse polynomial in the number of qubits [<a href="#GS17qlll">704</a>]. Other methods exploit tensor-network structure [<a href="#SSVCW05">323</a>, <a href="#SHWCS07">324</a>, <a href="#GMC16">325</a>, <a href="#STV12">326</a>, <a href="#SCTVP13">327</a>, <a href="#SBE16">328</a>] or approximate imaginary-time evolution [<a href="#MST20">533</a>]. Thermal gradient descent estimates local observables at an approximate <em>local energy minimum</em>, where no sufficiently weak thermal perturbation from the specified bath couplings can appreciably lower the energy. The algorithm runs in polynomial time for polynomially bounded parameters, and a polynomial-time classical algorithm with the same guarantee for all instances would imply BPP=BQP [<a href="#CHPZ25">594</a>].
 <br><br>
 
@@ -417,8 +422,8 @@ Freedman [<a href="#Freedman">42</a>,
 <br><br>
 
 <b>Algorithm:</b> Probabilistic Sampling <br>
-<b>Speedup:</b> Superpolynomial <br>
-<b>Description:</b> Although most computational problems are formulated either as decision problems or search problems, one can also consider the complexity of sampling from a given distribution of bit strings. In [<a href="#SB09">474</a>,<a href="#AA11">473</a>], it was shown that quantum computers can efficiently sample from certain distributions that cannot be exactly sampled from by any efficient classical randomized algorithm unless the Polynomial Hierarchy collapses to the third level. Sampling problems of this type have subsequently been used in experiments demonstrating the ability of present-day quantum computers to perform tasks that are beyond the reach of classical supercomputers. This is sometimes referred to as "quantum supremacy". Some quantum algorithms achieving polynomial speedup for sampling problems with known practical applications have also been devised [<a href="#CLL22">475</a>].
+<b>Speedup:</b> Superpolynomial under complexity assumptions, and polynomial for some sampling tasks <br>
+<b>Description:</b> Given a classical description of a quantum circuit, the task is to sample from the distribution of its measurement outcomes. In BosonSampling, single photons pass through a linear interferometer and the output records the number of photons in each mode. The probabilities involve matrix permanents [<a href="#AA11">473</a>]. Gaussian BosonSampling uses squeezed input states and gives probabilities involving hafnians [<a href="#HKSB17gbs">712</a>]. In instantaneous quantum polynomial-time (IQP) circuits, commuting phase gates act between two layers of Hadamard gates [<a href="#SB09">474</a>]. For either BosonSampling or IQP, an efficient classical algorithm for exact sampling on all instances would collapse the polynomial hierarchy. Hardness results for approximate sampling in total variation use additional average-case conjectures [<a href="#AA11">473</a>, <a href="#BJS11iqp">713</a>, <a href="#BMS16iqp">714</a>]. Random circuits of local gates provide another candidate for quantum sampling advantage. For both random circuits and BosonSampling, there has been progress in proving average-case hardness of estimating individual output probabilities [<a href="#BFNV19rcs">715</a>, <a href="#BDFH25sampling">716</a>]. In Fermion Sampling, a fermionic linear-optics circuit acts on copies of the fixed non-Gaussian state \((|1100\rangle+|0011\rangle)/\sqrt{2}\), after which the occupation of each mode is measured [<a href="#ODMZ22fermion">717</a>]. Experiments testing for &ldquo;quantum supremacy&rdquo; have performed random circuit sampling on the superconducting processor Sycamore and Gaussian BosonSampling on the photonic processors Jiuzhang and Borealis [<a href="#Arute19sycamore">718</a>, <a href="#Zhong20jiuzhang">719</a>, <a href="#Madsen22borealis">720</a>]. Noise can change the classical cost. Polynomial-time classical algorithms can approximately sample the outputs of typical anticoncentrating random circuits with constant local depolarizing noise per gate. Under fixed nonzero uniform particle loss, efficient classical sampling is also possible for typical Haar-random passive interferometers with single-photon inputs, inputs with fixed uniform squeezing, or the four-mode fermionic inputs above [<a href="#AGLLV23noisy">721</a>, <a href="#AM26loss">722</a>]. For an application to continuous probability distributions, quantum algorithms using coherent function evaluations and quantum walks give polynomial query improvements for sampling log-concave densities [<a href="#CLL22">475</a>].
 <br><br>
 <hr>
 
@@ -6281,6 +6286,121 @@ Han Zhong, Jiachen Hu, Yecheng Xue, Tongyang Li, and Liwei Wang
   Dante Bencivenga, Xining Chen, and Peter Høyer
   <br>Quantum sampling in Markov chains
   <br><a href="https://indico.physik.uni-muenchen.de/event/84/attachments/243/417/S4B.Bencivenga.abstract.pdf">QIP 2021 extended abstract</a>.
+  <br><br>
+</dd>
+
+<dt id="HKSB17gbs">712</dt>
+<dd>
+  Craig S. Hamilton, Regina Kruse, Linda Sansoni, Sonja Barkhofen, Christine Silberhorn, and Igor Jex
+  <br>Gaussian Boson Sampling
+  <br><em><a href="https://doi.org/10.1103/PhysRevLett.119.170501">Physical Review Letters</a></em>, 119:170501, 2017.
+  <br>[<a href="https://arxiv.org/abs/1612.01199">arXiv:1612.01199</a>]
+  <br><br>
+</dd>
+
+<dt id="BJS11iqp">713</dt>
+<dd>
+  Michael J. Bremner, Richard Jozsa, and Dan J. Shepherd
+  <br>Classical simulation of commuting quantum computations implies collapse of the polynomial hierarchy
+  <br><em><a href="https://doi.org/10.1098/rspa.2010.0301">Proceedings of the Royal Society A</a></em>, 467:459–472, 2011.
+  <br>[<a href="https://arxiv.org/abs/1005.1407">arXiv:1005.1407</a>]
+  <br><br>
+</dd>
+
+<dt id="BMS16iqp">714</dt>
+<dd>
+  Michael J. Bremner, Ashley Montanaro, and Dan J. Shepherd
+  <br>Average-Case Complexity Versus Approximate Simulation of Commuting Quantum Computations
+  <br><em><a href="https://doi.org/10.1103/PhysRevLett.117.080501">Physical Review Letters</a></em>, 117:080501, 2016.
+  <br>[<a href="https://arxiv.org/abs/1504.07999">arXiv:1504.07999</a>]
+  <br><br>
+</dd>
+
+<dt id="BFNV19rcs">715</dt>
+<dd>
+  Adam Bouland, Bill Fefferman, Chinmay Nirkhe, and Umesh Vazirani
+  <br>On the complexity and verification of quantum random circuit sampling
+  <br><em><a href="https://doi.org/10.1038/s41567-018-0318-2">Nature Physics</a></em>, 15:159–163, 2019.
+  <br>[<a href="https://arxiv.org/abs/1803.04402">arXiv:1803.04402</a>]
+  <br><br>
+</dd>
+
+<dt id="BDFH25sampling">716</dt>
+<dd>
+  Adam Bouland, Ishaun Datta, Bill Fefferman, and Felipe Hernández
+  <br>Exponential Improvements to the Average-Case Hardness of BosonSampling
+  <br>In <em><a href="https://doi.org/10.1109/FOCS63196.2025.00047">Proceedings of FOCS 2025</a></em>, pp. 912–933, 2025.
+  <br>[<a href="https://arxiv.org/abs/2411.04566">arXiv:2411.04566</a>]
+  <br><br>
+</dd>
+
+<dt id="ODMZ22fermion">717</dt>
+<dd>
+  Michał Oszmaniec, Ninnat Dangniam, Mauro E. S. Morales, and Zoltán Zimborás
+  <br>Fermion Sampling: A Robust Quantum Computational Advantage Scheme Using Fermionic Linear Optics and Magic Input States
+  <br><em><a href="https://doi.org/10.1103/PRXQuantum.3.020328">PRX Quantum</a></em>, 3:020328, 2022.
+  <br>[<a href="https://arxiv.org/abs/2012.15825">arXiv:2012.15825</a>]
+  <br><br>
+</dd>
+
+<dt id="Arute19sycamore">718</dt>
+<dd>
+  Frank Arute <i>et al.</i>
+  <br>Quantum supremacy using a programmable superconducting processor
+  <br><em><a href="https://doi.org/10.1038/s41586-019-1666-5">Nature</a></em>, 574:505–510, 2019.
+  <br><br>
+</dd>
+
+<dt id="Zhong20jiuzhang">719</dt>
+<dd>
+  Han-Sen Zhong <i>et al.</i>
+  <br>Quantum computational advantage using photons
+  <br><em><a href="https://doi.org/10.1126/science.abe8770">Science</a></em>, 370:1460–1463, 2020.
+  <br>[<a href="https://arxiv.org/abs/2012.01625">arXiv:2012.01625</a>]
+  <br><br>
+</dd>
+
+<dt id="Madsen22borealis">720</dt>
+<dd>
+  Lars S. Madsen <i>et al.</i>
+  <br>Quantum computational advantage with a programmable photonic processor
+  <br><em><a href="https://doi.org/10.1038/s41586-022-04725-x">Nature</a></em>, 606:75–81, 2022.
+  <br><br>
+</dd>
+
+<dt id="AGLLV23noisy">721</dt>
+<dd>
+  Dorit Aharonov, Xun Gao, Zeph Landau, Yunchao Liu, and Umesh Vazirani
+  <br>A Polynomial-Time Classical Algorithm for Noisy Random Circuit Sampling
+  <br>In <em><a href="https://doi.org/10.1145/3564246.3585234">Proceedings of STOC 2023</a></em>, pp. 945–957, 2023.
+  <br>Also in <em><a href="https://doi.org/10.1137/23M1596557">SIAM Journal on Computing</a></em>, 2026.
+  <br>[<a href="https://arxiv.org/abs/2211.03999">arXiv:2211.03999</a>]
+  <br><br>
+</dd>
+
+<dt id="AM26loss">722</dt>
+<dd>
+  Armando Angrisani and Hela Mhiri
+  <br>Polynomial-time classical simulation of boson and fermion sampling under thermal loss
+  <br>Preprint, 2026.
+  <br>[<a href="https://arxiv.org/abs/2611.08444">arXiv:2611.08444</a>]
+  <br><br>
+</dd>
+
+<dt id="ACKS25svp">723</dt>
+<dd>
+  Divesh Aggarwal, Yanlin Chen, Rajendra Kumar, and Yixin Shen
+  <br>Improved Classical and Quantum Algorithms for the Shortest Vector Problem via Bounded Distance Decoding
+  <br><em><a href="https://doi.org/10.1137/22M1486959">SIAM Journal on Computing</a></em>, 54(2):233&ndash;278, 2025.
+  <br>[<a href="https://arxiv.org/abs/2002.07955">arXiv:2002.07955</a>]
+  <br><br>
+</dd>
+
+<dt id="HKKL26svp">724</dt>
+<dd>
+  Minki Hhan, Jiseung Kim, Sunyeop Kim, and Thijs Laarhoven
+  <br>Superlattice methods for the shortest vector problem and discrete Gaussian sampling
+  <br><em>Cryptology ePrint Archive</em>, <a href="https://eprint.iacr.org/2026/2761">Paper 2026/2761</a>, 2026.
   <br><br>
 </dd>
 
